@@ -18,11 +18,11 @@ $$
 
 ## 阅读路径
 
-[`RieszCheck.sharp`](Riesz.lean#L22) 展开了单点比较条件和四条不等式。非负指数下，移动到其他点所在位置的代价为正无穷。负指数下，初始位置和试探位置都允许重合。[`RieszCheck.exists_comparable`](Riesz.lean#L46) 证明满足条件的构型存在。[主定理](C27Core.lean#L13284-L13300) 分别给出放大球面、单位球面和全局极值情形的结论。
+[`RieszCheck.sharp`](Riesz.lean#L22) 展开了单点比较条件和四条不等式。非负指数下，移动到其他点所在位置的代价为正无穷。负指数下，初始位置和试探位置都允许重合。[`RieszCheck.exists_comparable`](Riesz.lean#L46) 证明满足条件的构型存在。[主定理](docs/core.md#c27all_area) 分别给出放大球面、单位球面和全局极值情形的结论。
 
 | 文件 | 内容 |
 | --- | --- |
-| [C27Core.lean](C27Core.lean) | 14 条定理，涵盖固定容差、输运、求积、周期能量与临界过渡 |
+| [C27Core.lean](https://raw.githubusercontent.com/intern233/spherical-riesz-separation-and-covering/main/C27Core.lean) | 14 条定理，涵盖固定容差、输运、求积、周期能量与临界过渡 |
 | [C27AuxLiou.lean](C27AuxLiou.lean) | 引理 3 的带权二次型和推论 4 的接触刚性 |
 | [C27AuxPeriodBase.lean](C27AuxPeriodBase.lean) 与 [C27AuxPeriod.lean](C27AuxPeriod.lean) | 周期胞以及引理 12、13 的随机立方体截窗估计 |
 | [Riesz.lean](Riesz.lean) | 库入口与显式单位球面命题 |

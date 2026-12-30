@@ -18,7 +18,7 @@ lake exe cache get
 python3 tools/verify.py
 ```
 
-The [driver](../tools/verify.py) runs `lake build Riesz` and invokes Lean on [Main.lean](../Main.lean) with warnings treated as errors. It checks the names and reported axioms in order, then repeats the check for `RieszCheck.sharp` and `RieszCheck.exists_comparable`. A successful run ends with `REPLAY_OK missed=0`. The core file is large. Lake may spend time indexing references after the proof object has been written.
+The [driver](../tools/verify.py) runs `lake build Riesz` and invokes Lean on [Main.lean](../Main.lean) with warnings treated as errors. It checks the names and reported axioms in order, then repeats the check for `RieszCheck.sharp` and `RieszCheck.exists_comparable`. A successful run ends with `REPLAY_OK missed=0`. The original core source is preserved byte for byte. Its build emits 190 nonfatal warnings about unused hypotheses or tactics, suggested simplifications and deprecated names. The axiom queries and the replay tool run with warnings treated as errors. The core file is large. Lake may spend time indexing references after the proof object has been written.
 
 ## Results on 30 December 2026
 

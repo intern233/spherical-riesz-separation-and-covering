@@ -18,11 +18,11 @@ The constants are independent of the number and arrangement of points. For $s>0$
 
 ## Read the proof
 
-Start with [`RieszCheck.sharp`](Riesz.lean#L22), which states the comparison and the four inequalities explicitly. [`RieszCheck.exists_comparable`](Riesz.lean#L46) proves that such configurations exist. [Theorem 1 in the core development](C27Core.lean#L13284-L13300) treats the sphere with area proportional to the point count, the unit sphere and global minimizers.
+Start with [`RieszCheck.sharp`](Riesz.lean#L22), which states the comparison and the four inequalities explicitly. [`RieszCheck.exists_comparable`](Riesz.lean#L46) proves that such configurations exist. [Theorem 1 in the core development](docs/core.md#c27all_area) treats the sphere with area proportional to the point count, the unit sphere and global minimizers.
 
 | Source | Contents |
 | --- | --- |
-| [C27Core.lean](C27Core.lean) | The 14 theorems, including fixed tolerances, transport, quadrature, periodic energies and the critical transition |
+| [C27Core.lean](https://raw.githubusercontent.com/intern233/spherical-riesz-separation-and-covering/main/C27Core.lean) | The 14 theorems, including fixed tolerances, transport, quadrature, periodic energies and the critical transition |
 | [C27AuxLiou.lean](C27AuxLiou.lean) | The weighted inequality and contact rigidity in Lemma 3 and Corollary 4 |
 | [C27AuxPeriodBase.lean](C27AuxPeriodBase.lean) and [C27AuxPeriod.lean](C27AuxPeriod.lean) | Periodic cells and the random cube estimates in Lemmas 12 and 13 |
 | [Riesz.lean](Riesz.lean) | Library entry point and explicit unit-sphere formulation |
