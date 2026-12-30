@@ -1,0 +1,36 @@
+# Lake workspace and Lean build products
+/.lake/
+/build/
+/dist/
+*.olean*
+*.ilean*
+*.ir
+*.ir.*
+*.trace
+*.hash
+*.o
+*.c
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Local checks, editors and TeX intermediates
+*.log
+*.tmp
+*.bak
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex*
+__pycache__/
+*.py[cod]
+.env
+.env.*
+/.venv/
+/.vscode/
+/.idea/
+.DS_Store
