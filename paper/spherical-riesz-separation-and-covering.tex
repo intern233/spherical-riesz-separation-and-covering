@@ -5,7 +5,8 @@
 \usepackage[shortlabels]{enumitem}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,citecolor=red,linkcolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={Separation and covering for extremal Riesz configurations on the sphere},
+\hypersetup{pdfauthor={Mingfang Ji, Tao Xie, Wei Yang},
+  pdftitle={Separation and covering for extremal Riesz configurations on the sphere},
   pdfsubject={Discrete Riesz energy, spherical quadrature and periodic energy asymptotics}}
 \hyphenpenalty=5000
 \tolerance=1000
@@ -31,6 +32,30 @@
 \newcommand{\dashint}{\mathop{\mkern1mu\rlap{\raisebox{.4ex}{\scriptsize$-$}}\int}\nolimits}
 
 \title[Spherical Riesz configurations]{Separation and covering for extremal Riesz configurations on the sphere}
+
+\author{Mingfang Ji}
+\address{College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China}
+\address{Beijing Tongming Lake Information Technology Application Innovation Center, Beijing, China}
+\address{Institute of Systems for Advanced Computing, Fudan University, Shanghai, China}
+\email{26113050055@m.fudan.edu.cn}
+
+\author{Tao Xie}
+\address{Key Laboratory of High Confidence Software Technologies (Peking University), Ministry of Education, China}
+\address{School of Computer Science, Peking University, Beijing, China}
+\address{College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China}
+\address{Institute of Systems for Advanced Computing, Fudan University, China}
+\address{Shanghai Institute of Systems for Open Computing, China}
+\address{School of Computer Science and Engineering, Southeast University, Nanjing, China}
+\email{taoxie@pku.edu.cn}
+
+\author{Wei Yang}
+\address{College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China}
+\address{Beijing Tongming Lake Information Technology Application Innovation Center, Beijing, China}
+\address{Institute of Systems for Advanced Computing, Fudan University, Shanghai, China}
+\email{yang{\fontencoding{T1}\selectfont\textunderscore}wei@fudan.edu.cn}
+
+\thanks{The authors are listed in alphabetical order.}
+\thanks{Mingfang~Ji is affiliated with College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China; Beijing Tongming Lake Information Technology Application Innovation Center, Beijing, China; and Institute of Systems for Advanced Computing, Fudan University, Shanghai, China. Tao~Xie is affiliated with Key Laboratory of High Confidence Software Technologies (Peking University), Ministry of Education, China; School of Computer Science, Peking University, Beijing, China; College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China; Institute of Systems for Advanced Computing, Fudan University, China; Shanghai Institute of Systems for Open Computing, China; and School of Computer Science and Engineering, Southeast University, China. Wei~Yang is affiliated with College of Computer Science and Artificial Intelligence, Fudan University, Shanghai, China; Beijing Tongming Lake Information Technology Application Innovation Center, Beijing, China; and Institute of Systems for Advanced Computing, Fudan University, Shanghai, China.}
 \subjclass[2020]{31C20, 52C17, 65D30, 68V20}
 \keywords{Riesz energy, logarithmic energy, separation, covering radius, spherical quadrature, formal verification}
 \date{December 30, 2026}
@@ -43,8 +68,7 @@ Let $d\ge2$, $N\ge2$ and $s>-2$. We prove that the separation distance and cover
 \end{abstract}
 
 \maketitle
-\tableofcontents
-\markboth{Spherical Riesz configurations}{Spherical Riesz configurations}
+{\small\tableofcontents}
 \clearpage
 
 \section{Introduction}\label{sec:all}
@@ -2386,6 +2410,12 @@ Finally in \eqref{sp:cen} use $I(u)-1=O(u^2)$ to get
 This gives \eqref{reg:window}. The second formula uses Theorem~\ref{thm:reg} and analyticity of $B$. Multiply \eqref{reg:window} by $c_sNR^s$. For $0<s-d\le\epsilon'<\min(p,\epsilon)$ the error divided by $N^2$ is at most $CR^{\epsilon'-p}$, proving the last assertion.
 \end{proof}
 
+\section*{Acknowledgements}
+
+This work was partially supported by the Fundamental and Interdisciplinary Disciplines Breakthrough Plan of the Ministry of Education of China (No.\ JYB2025XDXM118) and the National Natural Science Foundation of China under Grant Nos.\ 92464301 and U25A6023.
+
+The authors acknowledge the use of AI tools for exploratory discussions, language refinement, and assistance with the Lean~4 formalization during the preparation of this work.
+
 \appendix
 \section{The formal development}\label{app:lean}
 
@@ -2474,5 +2504,8 @@ J. Comput. Appl. Math. 199 (2007), 172--180. \arx{math-ph/0503063}.
 
 \bibitem[SC]{two} \emph{Spherical crystallization and the Rakhmanov--Saff--Zhou conjecture}. Companion manuscript.
 \end{thebibliography}
+
+% Keep the author contact blocks together on the final page.
+\AddToHook{cmd/addresses/before}{\setlength{\bigskipamount}{4pt plus 1pt minus 1pt}}
 
 \end{document}
