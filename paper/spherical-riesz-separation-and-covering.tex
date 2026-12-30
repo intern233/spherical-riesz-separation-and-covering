@@ -64,7 +64,7 @@
 % Load the AMS math fonts before microtype processes the title page.
 \begingroup\setbox0=\hbox{$\mathbb R \leqslant \mathbb Z$}\endgroup
 \begin{abstract}
-Let $d\ge2$, $N\ge2$ and $s>-2$. We prove that the separation distance and covering radius of an $N$-point configuration on the unit sphere $S^d$ are both of order $N^{-1/d}$ whenever moving a single point cannot improve the energy. For $s>0$ we minimize the sum of inverse $s$th powers of chord lengths, for $s=0$ we minimize logarithmic energy, and for $s<0$ we maximize the sum of $(-s)$th powers of chord lengths. The constants depend only on $d$ and $s$. We also obtain transport and quadrature bounds and determine how a fixed tolerance in the comparison affects these estimates. For global optima we express the energy coefficients by a periodic variational problem and derive an expansion uniform across the critical exponent $s=d$.
+Let $d\ge2$, $N\ge2$ and $s>-2$. We prove that the separation distance and covering radius of an $N$-point configuration on the unit sphere $S^d$ are both of order $N^{-1/d}$ whenever moving a single point cannot improve the energy. For $s>0$ we minimize the sum of inverse $s$th powers of chord lengths, for $s=0$ we minimize logarithmic energy, and for $s<0$ we maximize the sum of $(-s)$th powers of chord lengths. The constants depend only on $d$ and $s$. We obtain transport and quadrature bounds and study their dependence on a fixed tolerance on the sphere of area $N$. For global optima we express the energy coefficients by a periodic variational problem and derive an expansion uniform across the critical exponent $s=d$.
 \end{abstract}
 
 \maketitle
@@ -85,7 +85,9 @@ For global minimizers, Kuijlaars, Saff and Sun \cite[p.~2, (1.2)]{KSS} record th
 
 One separation result applies directly to the single-point condition. For $0<s<d$ with $s\ge d-2$, Bilyk, Kryvonos, Matzke and Saff \cite[Theorem~5.2]{BKMS} show that a minimizer of the potential of any $n>2$ sites lies at distance at least $c_{d,s}n^{-1/d}$ from every site. Taking the other $N-1$ points as the sites gives the separation bound in Theorem~\ref{thm:all} for $N\ge4$ in this range. Their Remark~3 notes the analogue for $d=2$, $s=0$.
 
-Brauchart, Dragnev and Saff \cite[p.~8, before Theorem~14]{BDS} single out the logarithmic case and $0<s<d-2$ in dimension $d\ge3$. In the latter range Damelin and Maymeskul \cite[Theorem~3.9]{DM} give a separation bound of order $N^{-1/(s+2)}$. Theorem~\ref{thm:all} treats separation and covering together for every $s>-2$, including $s=d$ and the maximum sum of distances problem $s=-1$.
+Brauchart, Dragnev and Saff \cite[p.~8, before Theorem~14]{BDS} single out the logarithmic case and $0<s<d-2$ in dimension $d\ge3$. In the latter range Damelin and Maymeskul \cite[Theorem~3.9]{DM} give a separation bound of order $N^{-1/(s+2)}$. See also the discussion of separation in \cite[\S3]{MM}.
+
+At the critical exponent $s=d$, Dragnev and Saff \cite[\S1.2]{DS} ask whether the logarithm in the separation bound $c(N\log N)^{-1/d}$ can be removed. For $-2<s<0$ on $S^2$, Stolarsky \cite[p.~203]{Stolarsky} raises the possibility that maximizers of the sum of $(-s)$th powers of distances have separation at least $c_sN^{-1/2}$. Theorem~\ref{thm:all} gives the proposed orders in both cases, together with the covering bound, under single-point comparison.
 
 \subsection{Normalization and main results}
 Fix integers $d\ge2$ and $N\ge2$. Write $\Omega_j=|S^j|$ and put
@@ -122,7 +124,7 @@ for $N\ge2$, where $c,C$ depend only on $d,s$. Thus on the unit sphere both quan
 \end{thm}
 
 \begin{thm}\label{thm:sub}
-For $-2<s<d-2$ the covering bound holds for any fixed $D$. For $s\ge0$ so does the separation bound. For $s<0$ there is $D_*(d,s)>0$ such that separation holds for $D\le D_*$. Constants may depend on $D$. Further, writing
+Fix $-2<s<d-2$ and $D\ge0$. Suppose that \eqref{eq:one} holds on $S_R^d$ with $\Omega_dR^d=N$. Then the covering bound of Theorem~\ref{thm:all} holds. If $s\ge0$, the separation bound holds as well. For $s<0$ there is $D_*(d,s)>0$ such that separation holds for $D\le D_*$. Constants may depend on $D$. Further, writing
 \[
  b=s+2,\quad \alpha=d-b,\quad
  U(x)=\sum_j r(x,x_j)^{-b},\qquad
@@ -144,7 +146,7 @@ We first prove Theorem~\ref{thm:sub}. The reason for introducing $U$ is that the
 \]
 The key point in Section~\ref{sec:blow} is to retain nonzero discrepancy in this limit. A weighted quadratic form in Section~\ref{sec:liou} forces $W=0$ and $\mu=\dd x$, a contradiction. This argument also applies when $\alpha>2$. For $s\ge d-2$, Section~\ref{sec:scritical} instead uses monotonicity of the extrema of a regularized potential and a flux estimate.
 
-Sections~\ref{sec:highq}--\ref{sec:sharpD} treat transport, quadrature and the worst errors under a fixed tolerance. We turn to global optima in Section~\ref{sec:period}. Theorems~\ref{thm:sphereper} and~\ref{thm:negper} express the energy coefficients as periodic variational constants with power-saving error bounds. No optimal lattice is prescribed. In Section~\ref{sec:reg} we prove regularity of these constants, obtain the two one-sided coefficient limits in \cite[Conjecture~5]{BHS} and describe the transition $s-d=O(1/\log N)$. The bounded remainder in that conjecture is a separate question.
+Sections~\ref{sec:highq}--\ref{sec:sharpD} treat transport, quadrature and the worst errors under a fixed tolerance. We turn to global optima in Section~\ref{sec:period}. Theorems~\ref{thm:sphereper} and~\ref{thm:negper} express the energy coefficients as periodic variational constants with power-saving error bounds. In Section~\ref{sec:reg} we prove regularity of these constants, obtain the two one-sided coefficient limits in \cite[Conjecture~5]{BHS} and describe the transition $s-d=O(1/\log N)$.
 
 \subsection*{Formal verification}
 The accompanying \href{https://github.com/intern233/spherical-riesz-separation-and-covering}{Lean~4 development} uses Mathlib. The declaration \path{RieszCheck.sharp} states the four separation and covering inequalities directly in Euclidean coordinates. It allows every point of the unit sphere as a trial position, with the convention at a collision stated above. The declaration \path{RieszCheck.exists_comparable} proves existence for each admissible dimension and point count. Appendix~\ref{app:lean} gives the correspondence for all fourteen theorems, three lemmas and one corollary, including the places where the formal proofs take a different route.
@@ -178,7 +180,12 @@ and discard only the $e^{-tr^2}$ contribution at $t\ge1$, with the same two boun
 \]
 with positive prefactor and $\Phi_s(0)=0$. Each retained kernel is positive semidefinite on zero-mass measures since the Euclidean Gaussian has strictly positive Fourier transform. Apply the quadratic form to $\sum_i\delta_{x_i}-\dd A$ and use the two bounds above to obtain \eqref{eq:en}.
 
-The empirical probabilities on the unit sphere also converge weakly to uniform probability. Indeed \eqref{eq:p-upper} bounds the limit superior of the average off-diagonal energy after rescaling by the uniform probability energy, since $D R^s/N\to0$ and the additive logarithmic scaling term counts $N(N-1)$ pairs. For the lower limit truncate the kernel from above if $s\ge0$ and use continuity if $s<0$. Every weak limit therefore attains the continuous minimum. For uniqueness subtract uniform probability from the candidate in the integral representations above. If the difference is nonzero, the Gaussian form is strictly positive at every positive time. At finite energy one may first truncate the time interval and pass to the limit by integrability. Thus only uniform probability is possible.
+The empirical probabilities on the unit sphere also converge weakly to uniform probability. Indeed \eqref{eq:p-upper} gives, for $u_i=x_i/R$ and uniform probability $\sigma$ on $S^d$,
+\[
+ \limsup_{N\to\infty}\frac{1}{N^2}\sum_{i\ne j}\Phi_s(|u_i-u_j|)
+ \le \iint\Phi_s(|u-v|)\,\dd\sigma(u)\,\dd\sigma(v),
+\]
+since $D R^s/N\to0$ and the additive logarithmic scaling term counts $N(N-1)$ pairs. For the lower limit truncate the kernel from above if $s\ge0$ and use continuity if $s<0$. Every weak limit therefore attains the continuous minimum. For uniqueness subtract uniform probability from the candidate in the integral representations above. If the difference is nonzero, the Gaussian form is strictly positive at every positive time. At finite energy one may first truncate the time interval and pass to the limit by integrability. Thus only uniform probability is possible.
 
 For $s>0$, \eqref{eq:one} and \eqref{eq:en} yield $P\ge m-C$. For $s<0$ applying \eqref{eq:one} at another site gives $|p_i-p_j|\le C(1+r(x_i,x_j)^{-s})$, hence
 \begin{equation}\label{eq:p-neg}
@@ -200,7 +207,7 @@ By polar coordinates and \eqref{eq:lap},
  \frac{\mathcal M_t F_J}{h(t)}
    =F_J(z)-\alpha K_t(U_{-J}-m_b)+O(|J|t^2/R^2).
 \end{equation}
-Indeed divide $\mathcal M_t F_J$ by $h$, differentiate the quotient, multiply by $ph^2$ and use the equation, integrating twice. This includes coincident sites for $s<0$ since there is no atomic flux at a source and for $b<2$ the double integral converges at the center. Singularities at positive radii are locally volume integrable. Use the absolutely continuous representative, or take averages at almost every radius. The operator $K_t$ is positive and $K_t1\asymp t^2$. For $t=1$ its area density is bounded below by a positive constant in $B_{1/2}$.
+Indeed divide $\mathcal M_t F_J$ by $h$, differentiate the quotient, multiply by $ph^2$ and use the equation, integrating twice. This includes coincident sites for $s<0$ since there is no atomic flux at a source and for $b<2$ the double integral converges at the center. Singularities at positive radii are locally volume integrable. For positive radii the boundary averages of $F_J$ are continuous, since $s<d-2$ makes each singularity uniformly integrable in local boundary coordinates. Thus the integrated identity extends from almost every radius to every $0<t\le c_0R$. The operator $K_t$ is positive and $K_t1\asymp t^2$. For $t=1$ its area density is bounded below by a positive constant in $B_{1/2}$.
 
 Take $z=x_i$ and $J=\{i\}$. By \eqref{eq:one}, $\mathcal M_1 F_J\ge p_i-m-D$. For $s>0$ we have $\kappa>0$, $h\ge1$, so use \eqref{eq:p-upper} to bound $(1-h^{-1})(p_i-m)$ in \eqref{eq:mean}. For $s<0$ use \eqref{eq:p-neg}, and for $s=0$ use $h=1$. Thus for large $R$,
 \begin{equation}\label{eq:node}
@@ -308,7 +315,7 @@ For any $y$ choose a nearest site $x_i$. If $r(y,x_j)\le\eta R/4$, then $r(x_i,x
 Let $\eta\downarrow0$.
 
 \section{The limit at maximum discrepancy}\label{sec:blow}
-Suppose the first estimate in Theorem~\ref{thm:sub} has no uniform bound and choose a sequence $M\to\infty$. Necessarily $R\to\infty$ by bounded local integrals of each singular kernel for bounded point counts. Choose a maximizing center $o$ for $M$. Using $L$ as unit of length, write $T=R/L\to\infty$ for the new sphere radius, with subscript $T$ on geodesic balls, chord lengths and area element. Write $z_j$ for the position of $x_j$ in these units. Set
+Suppose the local $L^1$ estimate in \eqref{eq:unit} fails and choose a sequence $M\to\infty$. Necessarily $R\to\infty$ by bounded local integrals of each singular kernel for bounded point counts. Choose a maximizing center $o$ for $M$. Using $L$ as unit of length, write $T=R/L\to\infty$ for the new sphere radius, with subscript $T$ on geodesic balls, chord lengths and area element. Write $z_j$ for the position of $x_j$ in these units. Set
 \[
  \mu_T=L^{-d}\sum_j\delta_{z_j},\quad
  V_T=\frac{U-m_b}{M}
@@ -397,7 +404,7 @@ Choose a nearest site $x_{i_0}$ to $o$ and introduce
 \]
 using original potential values at arguments in the new scale. By \eqref{eq:one}, $P(x)\ge p_{i_0}-D+\Phi_s(r(x,x_{i_0}))$, so $W_T\ge-o(1)$ on any fixed ball in the new units. Uniformly at sites in this ball,
 \[
-                  |p_j-p_{i_0}|/L^{\alpha+2}\to0
+                  |p_j-p_{i_0}|/L^{\alpha+2}\to0.
 \]
 For positive exponents use the $CM$ bound just proved, for zero use \eqref{eq:plog}, and for negative exponents use the difference bound $C(1+r^{-s})$ and $\alpha+2=d-s$. Thus for every fixed radius $t>0$ in the new scale, at sites $z_j$ in bounded regions,
 \begin{equation}\label{eq:wavg}
@@ -624,12 +631,12 @@ Now let $d\ge3$, $s=d-2$ or $d=2$, $s=0$. Write $U=\sum_i K(|x-x_i|)$ and $M_i=U
 \end{equation}
 In dimension two differentiate the negative logarithm of chord length directly.
 
-Let $h_i(r)$ be the average of $U_i$ on the boundary of the geodesic cap at $x_i$ of radius $r$, with boundary area $S(r)=\Omega_{d-1}(R\sin(r/R))^{d-1}$. Radial integration gives for $0<r\le1$
+Let $h_i(r)$ be the average of $U_i$ on the boundary of the geodesic cap at $x_i$ of radius $r$, with boundary area $S(r)=\Omega_{d-1}(R\sin(r/R))^{d-1}$. For $0<r\le1$ with $\partial B_r(x_i)$ disjoint from the sites, radial integration gives
 \[
  S(r) h_i'(r)=\int_{B_r(x_i)}A_i\,\dd A
                   -b_d\#\{j\ne i:d_g(x_i,x_j)<r\}.
 \]
-Apply the divergence theorem first at radii where the boundary avoids sites, then integrate in $r$. The average is continuous even at radii meeting sites since the boundary has dimension $d-1$ and the power singularity of order $d-2$ or the logarithm is uniformly integrable in local smooth boundary coordinates.
+This follows from the divergence theorem. We integrate in $r$ on the intervals between the finitely many exceptional radii. The average is continuous even at radii meeting sites since the boundary has dimension $d-1$ and the power singularity of order $d-2$ or the logarithm is uniformly integrable in local smooth boundary coordinates.
 
 The integral of $A_i$ in the ball is at most $Cr^d$, immediately in dimension two. In higher dimensions \eqref{sc:stable} and averaging give $M_i\le CR^2$. Discard the negative count term and integrate from zero to $r$, using $S(r)\asymp r^{d-1}$ to get
 \[
@@ -643,7 +650,7 @@ by absorption for large $R$. This gives the required ball integral estimate. If 
 \]
 Divergence as $\delta\downarrow0$ gives fixed separation.
 
-We give a covering argument avoiding possibly large long-range potential differences in the two-dimensional logarithmic case. In a fixed small ball at $x_i$ the function $u_i=U_i-M_i+\epsilon$ is nonnegative and subharmonic. The preceding average estimate bounds its integral there, so $u_i\le C$ on a slightly smaller ball. Here and below the spherical submean inequality follows directly by integrating the Laplacian on caps. For a smooth cutoff $\chi$ supported in this smaller ball,
+We give a covering argument avoiding possibly large long-range potential differences in the two-dimensional logarithmic case. In a fixed small ball at $x_i$ the function $u_i=U_i-M_i+\epsilon$ is nonnegative and subharmonic. Integrating the flux bound gives $h_i(r)-M_i\le Cr^2$ and hence a uniform bound for the integral of $u_i$ there, so $u_i\le C$ on a slightly smaller ball. Here and below the spherical submean inequality follows directly by integrating the Laplacian on caps. For a smooth cutoff $\chi$ supported in this smaller ball,
 \[
        \int \chi^2|\nabla u_i|^2
              \le 4\int u_i^2|\nabla\chi|^2 ,
@@ -863,7 +870,7 @@ This is a uniform square integral bound in probability measure. Substitution in 
 \end{proof}
 
 \section{Derivatives, transport and smooth tests for low exponents}\label{sec:lowq}
-Let $-2<s<d-2$ and write
+Return to the notation of Theorem~\ref{thm:sub}. For $-2<s<d-2$ put $b=s+2$, $\alpha=d-b$ and $U(x)=\sum_j r(x,x_j)^{-b}$. Write
 \[
  h=d-s=\alpha+2>2,\qquad
  \mu=\sum_{i=1}^N\delta_{x_i},\qquad
@@ -1046,7 +1053,7 @@ For the last bound use $\mathcal A_{h,R}1=O(R^{-h})$ to bound the total and subt
 The last term pairs to zero with $F$. Each term in the first two sums obeys \eqref{lq:osc} with amplitude factor $O(t^d t_j^{-d-h})$. Hence $|\int Ff|\le C\sum_j t^d t_j^{-h}\le Ct^s$. By \eqref{lq:inv} this gives \eqref{lq:sharp}, proving Theorem~\ref{thm:lowq}.\hfill$\square$
 
 \section{Site potentials and the Sobolev quadrature endpoint}\label{sec:lowend}
-Keep the notation of Section~\ref{sec:lowq} and assume $D=0$, or separation and stationarity as specified there. Applying \eqref{lq:sharp} scale by scale risks a logarithmic loss at the endpoint. We use stationarity again to obtain the following.
+Let $-2<s<d-2$ and assume \eqref{eq:one} for a fixed $D\ge0$. Assume also that either $D=0$ or the sites are uniformly separated and satisfy $\nabla P_i(x_i)=0$ for every $i$. Applying \eqref{lq:sharp} scale by scale risks a logarithmic loss at the endpoint. We use stationarity again to obtain the following.
 
 \begin{thm}\label{thm:lowend}
 There exist $c,C>0$ with
@@ -1181,10 +1188,10 @@ For $L\ge R$, set $z=e^{-1/L}$. By the spherical Poisson kernel expansion,
 \]
 For the last step use the unit-window count bound of Theorem~\ref{thm:sub} and spherical volume growth, summing over dyadic distances. Thus the contribution from $l>R$ to $e_\tau^2$ is at most $C_\tau N^{-1} R^{d-2\tau}=O_\tau(R^{-2\tau})$. In \eqref{lq:qlow} the weight needs an additional factor at most $R^{2\max(h-\tau,0)}$. This proves \eqref{lq:qmc} and Theorem~\ref{thm:lowend}.\hfill$\square$
 
-On the unit two-sphere this includes point sets maximizing the sum of distances, $s=-1$, with optimal-order upper bounds for $1<\tau\le3$. For numerical predictions for this and other spherical sequences see Brauchart, Saff, Sloan and Womersley \cite[\S8, Table 1]{BSSW}. The result gives a lower bound on attainable strength and leaves its supremum undetermined.
+On $S^2$, for configurations maximizing the sum of distances ($s=-1$), Brauchart, Saff, Sloan and Womersley \cite[Theorem~16]{BSSW} obtain the optimal quadrature rate at $\tau=3/2$. Theorem~\ref{thm:lowend} gives $e_\tau(X)=O_\tau(N^{-\tau/2})$ for $1<\tau\le3$ under exact single-point comparison. Numerical experiments for global maximizers suggest a QMC strength of four \cite[\S8, Table~1]{BSSW}, \cite[\S1.1]{SW}.
 
 \section{Worst cases at fixed tolerance}\label{sec:sharpD}
-Let $D>0$ be a constant on the enlarged sphere and $\mathcal C_D$ the class satisfying \eqref{eq:one}. Configurations for lower bounds may depend on the quantity tested. These bounds do not imply reverse estimates for exact minimizers.
+Let $D>0$ be a constant on the enlarged sphere and $\mathcal C_D$ the class satisfying \eqref{eq:one}. Each lower bound below concerns the supremum over $\mathcal C_D$. The configuration can depend on the quantity and scale being tested.
 
 \begin{thm}\label{thm:sharpD}
 Let $d\ge2$, $s>-2$ and $D>0$ be fixed. Define
@@ -1236,7 +1243,11 @@ Take $s=d$. Integrating \eqref{sc:disc} by parts in geodesic radius gives for $f
 \end{equation}
 Indeed the radial kernel derivative is bounded by $Ct^{-d-1}$. Use bounded counts below radius two and integrate $u^d/\log u$ up to $t$ otherwise. Take $t=R/(\log R)^b$ for fixed $b\ge1$. From $\mu_X$ to $f_t\dd A$ the displacement is at most $t$. The transport distance from $f_t\dd A$ to area is at most $CR/\log R$. Indeed use the radial primitive $K_u$ of Section~\ref{sec:lowq} and put $W=\int_{u_0}^R K_u(f_t-1)\dd u$ for any initial $u_0>0$, using the same kernel below scale one. Since $\sup_x\int|K_u(x,y)|\dd A(y)\le C$, letting $u_0\downarrow0$ gives $\|W\|_\infty\le CR\|f_t-1\|_\infty$ and $\operatorname{div}W=1-f_t$. This field is smooth since rotation derivatives can be transferred to the smooth input, rotation of vectors adding only smooth coefficients. Interpolate linearly from $f_t$ to one and use the flow of $-W$ divided by the interpolating density. For quadrature choose $0<\beta<\min(1,\tau-d/2)$ and use the $C^\beta$ bound from Sobolev embedding on the unit sphere. Take $b>1/\beta$. The two errors are $O((t/R)^\beta)$ and $O(\|f_t-1\|_\infty)$ respectively, hence $O(1/\log R)$ in total.
 
-For $s<d-2$ the harmonic coefficients of $P$ still satisfy \eqref{hq:spec} with $\alpha$ replaced by $h'=d-s$, by \eqref{lq:inv} and the multiplier calculation before \eqref{lq:qlow}. This requires no stationarity. Above degree $R$ use the Poisson kernel estimate at the end of the proof of Theorem~\ref{thm:lowend}, which needs only the unit-window count bound. For $s\ge0$, \eqref{lq:growth} gives the bounds of \eqref{hq:unit}, using the nearest site's $p_i$ for the local logarithmic constant. The low-frequency and band estimates in Theorem~\ref{thm:hqqmc} give the asserted bounds.
+For $s<d-2$ the harmonic coefficients of $P$ still satisfy \eqref{hq:spec} with $\alpha$ replaced by $h'=d-s$, by \eqref{lq:inv} and the multiplier calculation before \eqref{lq:qlow}. This requires no stationarity. Above degree $R$ use the Poisson kernel estimate at the end of the proof of Theorem~\ref{thm:lowend}, which needs only the unit-window count bound. For $s\ge0$, \eqref{lq:growth} gives the bounds of \eqref{hq:unit}, using the nearest site's $p_i$ for the local logarithmic constant. For $s>0$ apply the low-frequency estimate in the proof of Theorem~\ref{thm:hqqmc}. For $s=0$ the same band argument with $h'=d$ bounds the contribution of $M\le l\le2M$ to the squared error by
+\[
+ C R^{-2d} M^{2d-2\tau}\log^2(2+R/M).
+\]
+For $\tau<d$ sum over dyadic $M\le R$. For $\tau\ge d$ use a single smoothing at $M=R$. By \eqref{lq:growth}, $\|\mathcal P_{\exp(-1/R)}(P-m)\|_\infty\le C\log(2+R)$, and the multiplier on $l\le R$ is at least $e^{-1}$. Thus the low degrees contribute at most $C R^{-2d}\log^2(2+R)$ to the squared error.
 
 For $-2<s\le-1$, by \eqref{lq:der} and local counts, $P$ is uniformly Lipschitz since each source within fixed distance is Lipschitz. On the unit sphere with probability measure, $P(R\,\cdot)$ thus satisfies
 \[
@@ -1349,12 +1360,12 @@ Extend the principal term to all Euclidean space. The absolute integral added is
 \[
            \int_0^\infty \frac{b(z+a)-b(z-a)}a\,\dd a .
 \]
-Pair positive and negative $a$ by oddness before applying Fubini, so the difference vanishes linearly at zero. This expression is uniformly bounded. By evenness take $z>0$. For $a<z/2$ bound the numerator by $Ca/(1+z)$ and for $a>2z$ by $Cz/(1+a)$. In the middle subtract $b(3z)$ from each term. By the derivative bound and evenness the absolute integral of the numerator is at most $C\int_0^{3z}\log((1+3z)/(1+u))\dd u\le C'z$. This bounds the continuous integral and proves \eqref{sd:far} in the critical case too.
+Pair positive and negative $a$ by oddness before applying Fubini, so the difference vanishes linearly at zero. This expression is uniformly bounded. At $z=0$ the integral vanishes by evenness. By symmetry it remains to take $z>0$. For $a<z/2$ bound the numerator by $Ca/(1+z)$ and for $a>2z$ by $Cz/(1+a)$. In the middle subtract $b(3z)$ from each term. By the derivative bound and evenness the absolute integral of the numerator is at most $C\int_0^{3z}\log((1+3z)/(1+u))\dd u\le C'z$. This bounds the continuous integral and proves \eqref{sd:far} in the critical case too.
 
-Take $\delta$ fixed small enough for both maps to give configurations in $\mathcal C_D$. Their counts in radius $H$ differ by at least $c\delta H^{d-1}L_s(H)$. Indeed on $|v|\le c'\delta L_s(H)$ we have $b(v)\ge c'' L_s(H)$, so points throughout this band lie on opposite sides under the two maps. Its width tends to infinity with $H$. After removing fixed-width margins, covering by bounded balls gives the asserted count lower bound. At least one sign therefore gives the required discrepancy, completing \eqref{sd:cap}. At $h=R$ if maximum transport distance is $b_0$, any cap discrepancy is at most its boundary neighborhood area of width $b_0$, hence $CR^{d-1}b_0$. This gives the lower bound of \eqref{sd:winf} as well.
+Take $\delta$ fixed small enough for both maps to give configurations in $\mathcal C_D$. Their counts in radius $H$ differ by at least $c\delta H^{d-1}L_s(H)$. Indeed on $|v|\le c'\delta L_s(H)$ we have $b(v)\ge c'' L_s(H)$, so points throughout this band lie on opposite sides under the two maps. Its width tends to infinity with $H$. After removing fixed-width margins, covering by bounded balls gives the asserted count lower bound. At least one sign therefore gives the required discrepancy, completing \eqref{sd:cap}. For all exponent ranges, apply \eqref{sd:cap} at $h=R$. If the maximum transport distance is $b_0$, any cap discrepancy is at most its boundary neighborhood area of width $b_0$, hence $CR^{d-1}b_0$. This gives the lower bound of \eqref{sd:winf} as well.
 
 \subsection{An external field for negative exponents}
-We now prove the quadrature lower bounds for $-2<s<0$, allowing even prescribed $0<D<D_*(d,s)$. Write $a=-s$, $\rho=\min(a,1)$ and $h'=d+a$. We first construct a global minimizer in an external field $V$, then verify single-point comparison for the original problem. On the unit sphere let $\theta$ be polar angle in the first two ambient coordinates and choose a nonzero real smooth cutoff $\zeta$ invariant under rotations in these coordinates, supported where the sum of their squares exceeds $1/4$. Dilating to $S_R^d$, write
+We now prove the quadrature lower bounds for $-2<s<0$ and each fixed $D>0$. Write $a=-s$, $\rho=\min(a,1)$ and $h'=d+a$. We first construct a global minimizer in an external field $V$, then verify single-point comparison for the original problem. On the unit sphere let $\theta$ be polar angle in the first two ambient coordinates and choose a nonzero real smooth cutoff $\zeta$ invariant under rotations in these coordinates, supported where the sum of their squares exceeds $1/4$. Dilating to $S_R^d$, write
 \[
              \psi_m=\zeta\cos(m\theta),\quad m=1,2,4,\ldots,
               \qquad t_m=R/m .
@@ -1467,7 +1478,7 @@ Round $nw_j$ to nearby integers $n_j$ of sum $n$. For large $n$, $n_j>0$ and $n_
 
 Partition the sphere by radial projection of hypercube faces parametrized by cubes of side comparable to $R$. The chart differentials and inverses are uniformly bounded and derivatives of order $j$ are $O_j(R^{1-j})$. Add a constant $O(R^{-d})$ to $f$ in each initial block to make its mass integral while preserving total mass $N$. Round each block mass up or down with the same sum. Denote the new density by $\widetilde f$. The change in \eqref{sd:flog} is uniformly $O(1)$ since we may use $-\log(r/R)$ with absolute area integral $O(R^d)$. Split along the longest parameter side with child masses given by rounding half the parent mass up and down, until each mass belongs to $[n_0,2n_0]$. The fractions of the side in both pieces are bounded below by the uniform density bounds, keeping aspect ratios bounded. Terminal side lengths have fixed positive lower and finite upper bounds. After affine conversion to the unit cube and mass normalization the density bounds depend only on the original uniform bounds, so $n_0$ can be chosen beforehand. Apply the finite-dimensional assertion in each terminal block to get exactly $N$ sites with uniform separation and covering.
 
-Let $U(x)=\int-\log r(x,y)\widetilde f(y)\dd A(y)$. For each terminal block far from $x$, expand in the parameters through order $k$. The discrete sum differs from the integral by at most $Cr^{-k-1}$ with $r$ distance to the block, since positive derivatives have bounds $C_j r^{-j}$ and the lower moments coincide. Summing over blocks farther than a large fixed constant costs $O(1)$. Only boundedly many blocks are near. The continuous integral there is bounded in absolute value, discrete terms are bounded below, and at $x=x_i$ after self deletion they are bounded above by separation. Thus
+Let $U(x)=\int-\log r(x,y)\widetilde f(y)\dd A(y)$. For each terminal block far from $x$, expand in the parameters through order $k$. The discrete sum differs from the integral by at most $Cr^{-k-1}$ with $r$ distance to the block, since derivatives of order $j\ge1$ are bounded in absolute value by $C_j r^{-j}$ and the lower moments coincide. Summing over blocks farther than a large fixed constant costs $O(1)$. Only boundedly many blocks are near. The continuous integral there is bounded in absolute value, discrete terms are bounded below, and at $x=x_i$ after self deletion they are bounded above by separation. Thus
 \[
              p_i\le U(x_i)+C,\qquad
              P_i(x)\ge U(x)+\log(2+r(x,x_i))-C .
@@ -1476,12 +1487,12 @@ In the second inequality use the exact deleted value if $x_i$ belongs to a far b
 \[
       U(x_i)-U(x)\le c_d\epsilon(\log R)\,r(x,x_i)/R+C.
 \]
-For $0\le r\le2R$, $(r/R)\log R\le C'\log(2+r)$. Taking $\epsilon$ small therefore gives single-point comparison at some fixed tolerance. This tolerance includes the terminal block discretization cost and the argument does not make it arbitrarily small.
+For $0\le r\le2R$, $(r/R)\log R\le C'\log(2+r)$. Taking $\epsilon$ small therefore gives single-point comparison at some fixed tolerance. The fixed cost of discretizing the terminal blocks accounts for the large-$D$ hypothesis in this lower bound.
 
 Finally the same Taylor expansion for $Y$ gives $\sum_iY(x_i)-\int Y\widetilde f\dd A=O(NR^{-k-1})=o(1)$. Rounding costs $O(1)$ while $\int Yf\dd A=c'_d\epsilon\log R$ with $c'_d>0$. Testing by $Y$ gives $e_\tau\ge c_\tau\epsilon R^{-d}\log R$. This proves Theorem~\ref{thm:sharpD}.\hfill$\square$
 
 \section{Gaussian energy and quantitative periodic approximation}\label{sec:period}
-We now turn to global minimizers, initially with $s>0$. One aim is the second term at $s=d$ in all dimensions and a power improvement for global minimizers over the preceding $1/\log R$ quadrature bound. We first establish a quantitative Euclidean limit independent of any known optimal lattice. The truncation also works for $0<s<d$ and $s>d$.
+We now turn to global minimizers, initially with $s>0$. One aim is the second term at $s=d$ in all dimensions and a power improvement for global minimizers over the preceding $1/\log R$ quadrature bound. We first establish a quantitative Euclidean limit over periodic configurations. The truncation also works for $0<s<d$ and $s>d$.
 
 \subsection{Normalization and statement}
 Let $d\ge2$. Put
@@ -1696,9 +1707,11 @@ Take $d\ge2$, $s>0$. Use ordered pairs and drop the normalizing $1/s$ used earli
        \mathcal E_s(X)=\sum_{i\ne j}r(x_i,x_j)^{-s},\qquad
                       M_s(R)=\min_{\#X=N}\mathcal E_s(X),
 \]
-on the dilated sphere of area $N=\Omega_d R^d$. Division by $N$ gives energy per site. Multiply by $R^s$ for the unit sphere. Retain $g_t,\beta=d-s,c_s,b_s$ from Section~\ref{sec:period}. We use Theorem~\ref{thm:period} to obtain a power-saving remainder without assuming a particular optimal lattice or periodicity of minimizers.
+on the dilated sphere of area $N=\Omega_d R^d$. Division by $N$ gives energy per site. Multiply by $R^s$ for the unit sphere. Retain $g_t,\beta=d-s,c_s,b_s$ from Section~\ref{sec:period}. We use Theorem~\ref{thm:period} to obtain a power-saving remainder by approximating the periodic infimum.
 
-For compact homogeneous submanifolds, Beltrán, Giannitsi, Hardin and Matzke \cite[Theorem~1.4]{BGHM} bound the magnitude of the correction to the continuous energy above and below by multiples of $N^{1+s/d}$ for $-2<s<d$, $s\ne0$. For logarithmic energy the correction is $-N\log N/d+O(N)$. In dimensions $2,8,24$, Kitamura \cite{Kitamura} identifies the next coefficients on spheres in this integrable range, including the logarithmic case, in terms of the triangular, $E_8$ and Leech lattices, respectively. Goel \cite[Theorems~1.1 and~1.2, Remark~1.4(a)]{Goel} gives one-sided lattice bounds and extends the sharp formulas to compact extrinsically homogeneous submanifolds in those dimensions.
+For compact homogeneous submanifolds, Beltrán, Giannitsi, Hardin and Matzke \cite[Theorem~1.4]{BGHM} bound the magnitude of the correction to the continuous energy above and below by multiples of $N^{1+s/d}$ for $-2<s<d$, $s\ne0$. For logarithmic energy the correction is $-N\log N/d+O(N)$. For each fixed $-2<s<d$ on $S^d$, Galant et al.\ \cite{Galant} give the next coefficient with remainder $o(N^{1+s/d})$ for $s\ne0$ and $o(N)$ for the logarithmic kernel. We obtain a power saving via periodic configurations. Theorem~\ref{thm:negper} gives a common error exponent on compact subintervals that may contain zero.
+
+In dimensions $2,8,24$, Kitamura \cite{Kitamura} identifies the next coefficients on spheres in this integrable range, including the logarithmic case, in terms of the triangular, $E_8$ and Leech lattices, respectively. Goel \cite[Theorems~1.1 and~1.2, Remark~1.4(a)]{Goel} gives one-sided lattice bounds and extends the sharp formulas to compact extrinsically homogeneous submanifolds in those dimensions. For logarithmic energy on $S^2$, Bi \cite[Theorem~1.1]{Bi} gives a remainder of order $\sqrt N$ after the linear term.
 
 For $s=d=2$, Steinerberger \cite{Steinerberger} constructs configurations attaining the predicted upper bound through order $N^2$. In dimensions $2,8,24$, Goel \cite[Theorem~1.4]{GoelCritical} determines the critical $N^2$ coefficient and the leading term for $s>d$ on compact extrinsically homogeneous submanifolds. Theorem~\ref{thm:sphereper} expresses the spherical coefficients in every dimension $d\ge2$ through the same periodic infimum.
 
@@ -1772,7 +1785,7 @@ Subdivide each face of the ambient hypercube of side $2R$ into congruent paramet
   r(\phi_i(v),\phi_i(w))=(1+O(A/R))|v-w|,
   \qquad J_i(v)=1+O(A/R)
 \end{equation}
-where the area density $J_i$ has positive derivatives of order $j$ bounded by $C_j R^{-j}$. The original partition boundaries have zero area and sites on them can be assigned to any adjacent block. We have $\sum_i |Q_i|=N(1+O(A/R))$. Inner and outer boundary strips of width $u\le cA$ in each block have area at most $CuA^{d-1}$.
+where the area density satisfies $|\nabla^j J_i|\le C_j R^{-j}$ for every $j\ge1$. The original partition boundaries have zero area and sites on them can be assigned to any adjacent block. We have $\sum_i |Q_i|=N(1+O(A/R))$. Inner and outer boundary strips of width $u\le cA$ in each block have area at most $CuA^{d-1}$.
 
 \subsection{Lower bound and block densities}
 Take a global minimizer $X$. Theorem~\ref{thm:all} gives uniform separation and covering at the present scale. If block $i$ contains $n_i$ sites, then $cA^d\le n_i\le CA^d$. For the lower bound use covering on a smaller concentric ball separated from the boundary by a fixed multiple of $A$. In $Q_i$ extend these sites periodically using as cell the parallelepiped dilated concentrically by $1+T^2/A$. Call the periodic configuration $Y_i$ with cell volume $V_i$ and density $\lambda_i=n_i/V_i$. Different copies have a gap of at least $cT^2$. For $a_i=V_i/N$,
@@ -1935,17 +1948,17 @@ For $t<1$ let $G_t^\circ(Y^w)$ be the pair sum with product weights, removing se
 \begin{equation}\label{sip:small}
              \E G_t^\circ(Y^w)\le G_t(Y)-t^{-d}+C T^{-a}.
 \end{equation}
-Within one cell the coefficient is $B^{-d}\int w(y)w(y+z)\dd y\le1$, where $z$ is the original pair difference. For different copies $k\ne0$ this coefficient is supported in $|z|\le C_dB$ and at most
+For each pair of original sites with difference $z$, reindex the sum over periodic copies after folding so that the displacements are $z-BOk$, $k\in\Z^d$. Folding translates the two sites by period vectors, so it only permutes this sum. For $k=0$ the coefficient is $B^{-d}\int w(y)w(y+z)\dd y\le1$. For $k\ne0$ this coefficient is supported in $|z|\le C_dB$ and at most
 \[
                 C_d B^{-1}(T+|z-BOk|),
 \]
 since in any nonzero component of $k$ the two support cubes of side $B+2T$ overlap in width at most $2T+|z-BOk|$. Multiply by $g_t(z-BOk)$ and argue as in \eqref{per:cross} using the density bound on $BOk$ and $\Gamma_Y(B_{CB})\le C'B^d$. This gives $O((T+t)/T^{1+a})$ with exponential decay for large $k$. Thus \eqref{sip:small} follows, with integrated error still $O(T^{-a})$ against $t^{\beta-1}$ up to one.
 
-For $1\le t\le T$ let $D(t)=G_t(Y)-1$. Then for every fixed $K$,
+For $1\le t\le T$ let $D(t)=G_t(Y)-1$. Then for every fixed $K>d$,
 \begin{equation}\label{sip:mid}
   \E\big(G_t(Y^w)-\lambda_w^2\big)
     \le D(t)+C_K(t/T^{1+a})\log(2T)
-        \sum_{\xi\ne0}|b_\xi|^2(1+t|\xi|)^{-K}
+        \sum_{\xi\ne0}|b_\xi|^2(1+t|\xi|)^{-K}.
 \end{equation}
 Indeed each frequency in \eqref{per:sinc} gains a weight $|\widehat\eta(T(O^{-1}\xi-k/B))|^2$. Fix $\xi$ and set $u=BO^{-1}\xi$, $v=t/B$, $p_k=\prod_j\operatorname{sinc}^2(u_j-k_j)$. We have $\sum p_k=1$ by Parseval on the unit cube and $\sum_{|k-u|\ge l}p_k\le C_d/l$ for $l\ge1$ by the one-dimensional square tails and a union bound. In particular $\sum p_k\min(1,v|k-u|)\le Cv\log(2/v)$. For $|k-u|\le |u|/2$ the Gaussian difference satisfies
 \[
@@ -2061,7 +2074,7 @@ For fixed $s$ with $-2<s<0$, Eriksson \cite[Theorem~1]{ErikssonNegative} gives a
  \Psi_s(r)=\frac{r^{-s}-1}{s},\qquad \Psi_0(r)=-\log r,\qquad
            a_s=\frac{\pi^{s/2}}{\Gamma(1+s/2)},\qquad \beta=d-s .
 \]
-For $s\ne0$, $\Psi_s$ differs from $\Phi_s$ by a constant. Denote by $b_s$ the infinite-scale infimum in \eqref{per:E} and set
+Write $r_{ij}=|x_i-x_j|$. For $s\ne0$, $\Psi_s$ differs from $\Phi_s$ by a constant. Denote by $b_s$ the infinite-scale infimum in \eqref{per:E} and set
 \begin{equation}\label{np:constant}
  C_{s,d}=a_s\left(b_s-\frac1{d-s}\right)+\frac{1-a_s}s,
  \qquad C_{0,d}=b_0-\frac1d-\frac{\log\pi+\gamma}{2},
@@ -2233,12 +2246,12 @@ On $-2<s<\infty$ the function $s\mapsto b_s$ is locally semiconcave. More precis
 \]
 In particular $b_s$ is locally Lipschitz, has both one-sided derivatives and is differentiable except at most countably many points.
 \end{thm}
-We make no analyticity assumption on the variational constant itself. We first prove uniform estimates and then explain why the holomorphic majorants retain equality at the center.
+We first prove uniform estimates and then explain why the holomorphic majorants retain equality at the center.
 
 \subsection{Large-time tails of periodic near-minimizers}
-On any compact subinterval there is a uniform $p>0$ such that $b_s-m_s(T)\le CT^{-p}$ and $b_s$ can be approached by configurations of cubic period side tending to infinity. Below $d$ use Theorem~\ref{thm:signedperiod}. On compact subintervals above $d$ use uniformity of \eqref{per:hyp}. For $|s-d|\le1/4$ use on both sides the argument without a gap, $P=B$. Indeed for \eqref{per:cross} on $0<t<1$ with weight $t^{\beta-1}$ it suffices that $\int_0^1 t^\beta\dd t\le C$. The spectral estimate \eqref{per:spec} is independent of the sign of $\beta$, and from \eqref{per:total} to \eqref{per:gron} one needs only a positive lower bound for $s$, bounded $\beta$ and $1+s/d\ge1$. Thus the same proof applies uniformly and we may choose a cubic period of side $\asymp T$ and energy at most $b_s+CT^{-p}$.
+On any compact subinterval there is a uniform $p>0$ such that $b_s-m_s(T)\le CT^{-p}$ and $b_s$ can be approached by configurations of cubic period side tending to infinity. Below $d$ use Theorem~\ref{thm:signedperiod}. On compact subintervals above $d$ use uniformity of \eqref{per:hyp}. For $|s-d|\le1/4$ use on both sides the argument without a gap, $P=B$. In the proof of Lemma~\ref{lem:percross} we still have $w_B(z)\le |z-BOk|/B$. With $P=B$ we keep the error $Ct/T$ for both signs of $\beta$, dropping the exponential factor in \eqref{per:cross}. Its integral against $t^{\beta-1}$ over $(0,1)$ is at most $4C/(3T)$ since $\beta\ge-1/4$. The spectral estimate \eqref{per:spec} is independent of the sign of $\beta$, and from \eqref{per:total} to \eqref{per:gron} one needs only a positive lower bound for $s$, bounded $\beta$ and $1+s/d\ge1$. Thus the same proof applies uniformly and we may choose a cubic period of side $\asymp T$ and energy at most $b_s+CT^{-p}$.
 
-Fix $s$ and let $Y_n$ be these density-one cubic periodic near-minimizers with side $P_n\to\infty$. Set $G_{n,t}=G_t(Y_n)$ and $\delta_n=E_\infty(Y_n)-b_s\to0$. Then
+Fix $s$ and let $Y_n$ be these density-one cubic periodic near-minimizers with side $P_n\to\infty$. When using the separation argument below on a compact subinterval of $(d-2,\infty)$, minimize $E_\infty$ at each fixed $P_n$ and site count before extracting the subsequence. This can only decrease the excess over $b_s$. Set $G_{n,t}=G_t(Y_n)$ and $\delta_n=E_\infty(Y_n)-b_s\to0$. Then
 \begin{equation}\label{reg:large}
            \int_T^\infty t^{\beta-1}(G_{n,t}-1)\,\dd t
                               \le C T^{-p}+\delta_n.
@@ -2279,13 +2292,13 @@ Integrate by parts on the right of \eqref{reg:short}, enlarging $C$ if needed, t
 Thus for some fixed $p'>0$, $S_n(h)\le C''(\delta_n+h^{p'})$. Indeed choose $0<p'<2/(1+C)$. Substituting $A(\delta_n+h^{p'})$ on the right gives coefficients at most $AC$ and $2AC/(2-p')$, both strictly below $A(1+C)$. Take $A$ large to absorb the remaining terms. Formally insert the maximum of $S_n(h)/(\delta_n+h^{p'})$ on any $[h_0,1]$, using bounded total integral first for $h\ge1/16$. The bound is independent of $n$.
 
 \subsection{Small-time tails by uniform separation across criticality}
-On compact positive exponent intervals with $s>d-2$ choose actual minimizers for each given cubic period and count as $Y_n$. These exist because the small-time off-diagonal integral diverges on collisions and the remaining terms are lower semicontinuous. We prove uniform positive separation for these density-one minimizers. Write $P=P_n$ and put
+On compact positive exponent intervals with $s>d-2$ use the fixed-period minimizers chosen above. These exist because the small-time off-diagonal integral diverges on collisions and the remaining terms are lower semicontinuous. We prove uniform positive separation for these density-one minimizers. Write $P=P_n$ and put
 \[
  W(x,t)=c_s\int_0^\infty
  u^{\beta-1}\left[e^{-\pi t^2/u^2}
                   \sum_{y\in Y_n}g_u(x-y)-{\bf1}_{u\ge1}\right]\dd u,
 \]
-with $c_s=2\pi^{s/2}/\Gamma(s/2)$, $t>0$. Convergence at infinity follows from periodic Fourier expansion and $\beta<2$, at zero from exponential decay. Away from sites $W(x,0)$ is defined. At a site remove its own singular term before taking $t\downarrow0$. Single-point comparison gives
+with $c_s=2\pi^{s/2}/\Gamma(s/2)$, $t>0$. Convergence at infinity follows from periodic Fourier expansion and $\beta<2$, at zero from exponential decay. Away from sites $W(x,0)$ is defined. At a site remove its own singular term before taking $t\downarrow0$. For $x\notin Y_n$ single-point comparison gives
 \begin{equation}\label{reg:move}
                  W(x,0)\ge p_*-C,\qquad
     p_*=\max_{z\in Y_n}\lim_{t\downarrow0}(W(z,t)-t^{-s}) .
@@ -2308,7 +2321,7 @@ As $t\to\infty$, for each fixed period $-t^{1-\beta}\partial_t W$ converges unif
 \[
         2\pi c_s\int_0^\infty v^{\beta-3}e^{-\pi/v^2}\dd v ,
 \]
-by $u=tv$, periodic Fourier expansion and dominated convergence with bound $C_n(1+u^{-d})$ for the fixed periodic set. Thus at each minimizer $x$ we have $st^2\sum_y(|x-y|^2+t^2)^{-s/2-1}\le Ct^\beta$ with $C$ uniform on the compact exponent interval. For sufficiently small fixed $t=t_0$ this excludes sources at distance $\le t_0$. Thus $W(x,0)-W(x,t_0)\le Ct_0^\beta$ by the termwise difference bound and absolute convergence. By \eqref{reg:move}, $W(z,t_0)\ge p_*-C'$ at every node $z$. Hence
+by $u=tv$, periodic Fourier expansion and dominated convergence with bound $C_n(1+u^{-d})$ for the fixed periodic set. In the coordinate $z$ the derivative $\partial_z W$ is therefore bounded below by $-C$ for all sufficiently large $t$, uniformly in $x$. The threshold may depend on $n$, but $C$ is uniform on the compact exponent interval. The same lower bound holds for the slopes of secants of $m$ between two such heights, and concavity gives $m'_+(z)\ge-C$ at every earlier height. At a minimizer $x$, the function $W(x,\cdot)$ touches $m$ from above, so $\partial_z W(x,t)\ge m'_+(z)$. Thus $st^2\sum_y(|x-y|^2+t^2)^{-s/2-1}\le Ct^\beta$ with $C$ uniform on the compact exponent interval. For sufficiently small fixed $t=t_0$ this excludes sources at distance $\le t_0$. Thus $W(x,0)-W(x,t_0)\le Ct_0^\beta$ by the termwise difference bound and absolute convergence. By \eqref{reg:move}, $W(z,t_0)\ge p_*-C'$ at every node $z$. Hence
 \[
   \sum_{y\ne z}\big(|z-y|^{-s}-(|z-y|^2+t_0^2)^{-s/2}\big)
                           \le t_0^{-s}+C' .
@@ -2350,7 +2363,7 @@ At zero, by Theorem~\ref{thm:reg},
 \[
  \mathcal C(s)=-1+s\left(b_0-\frac1d-\frac{\log\pi+\gamma}{2}\right)+O(s^2).
 \]
-Thus $\mathcal C(0)=-1$ and $\mathcal C$ is differentiable there without any need for differentiability of $b_s$ at zero. The coefficient of the linear term for logarithmic energy is $\mathcal C'(0)+d^{-1}\log\Omega_d$. This proves the derivative relation anticipated in \cite[p.~14, after Conjecture 4]{BHS}, giving a periodic variational representation in general dimension without identifying an optimal lattice in dimension four.
+Thus $\mathcal C$ extends differentiably to zero with $\mathcal C(0)=-1$. The coefficient of the linear term for logarithmic energy is $\mathcal C'(0)+d^{-1}\log\Omega_d$. This proves the derivative relation anticipated in \cite[p.~14, after Conjecture 4]{BHS} for the periodic variational coefficient in every dimension $d\ge2$.
 
 Near $s=d$ put $\omega=\Omega_{d-1}=c_d$. Then
 \begin{equation}\label{reg:finite}
@@ -2372,7 +2385,7 @@ where $V_s$ denotes the continuous energy of uniform probability on the unit sph
       =\frac{\omega}{\Omega_d}
           \left(C_d^0+b_d-\frac{1+\log\Omega_d}{d}\right).
 \end{equation}
-The right side is precisely the critical $N^2$ coefficient of Theorem~\ref{thm:sphereper}. This proves the coefficient limit in \cite[Conjecture 5]{BHS}. That conjecture additionally asserts an $O(1)$ remainder, which is not established here. The companion manuscripts \cite{two,high} discuss sharper estimates in dimensions two, eight and twenty-four. The proof of \eqref{reg:BHS} is independent of those estimates.
+The right side is precisely the critical $N^2$ coefficient of Theorem~\ref{thm:sphereper}. This proves the coefficient limit in \cite[Conjecture~5]{BHS}. Theorem~\ref{thm:sphereper} bounds the remainder on the unit sphere by $O(N^{2-p/d})$. The conjecture asks for $O(1)$.
 
 \subsection{An exponent varying with the point count}
 For $s_N\to d$, Eriksson \cite[equation~(2) and Theorem~2]{ErikssonCritical} obtains the leading transition on a class of rectifiable sets including the unit sphere. On the unit sphere the critical leading term is multiplied by $F(t)=(e^t-1)/t$ with $t=(s_N-d)\log N/d$ and $F(0)=1$. In the window $s=d-z/\log R$ with $z$ bounded we have $t=-z+o(1)$. Rescaling to $S_R^d$ contributes $R^{d-s}=e^z$ relative to the critical case, so the multiplier becomes $e^z F(-z)=F(z)$ in the limit. Theorem~\ref{thm:crosscrit} keeps the constant term on the dilated sphere and gives a uniform power-saving remainder in \eqref{reg:window}.
@@ -2422,7 +2435,7 @@ This gives \eqref{reg:window}. The second formula uses Theorem~\ref{thm:reg} and
 
 This work was partially supported by the Fundamental and Interdisciplinary Disciplines Breakthrough Plan of the Ministry of Education of China (No.\ JYB2025XDXM118) and the National Natural Science Foundation of China under Grant Nos.\ 92464301 and U25A6023.
 
-The authors acknowledge the use of AI tools for exploratory discussions, language refinement, and assistance with the Lean~4 formalization during the preparation of this work.
+The authors used AI tools for exploratory discussions and assistance with the Lean~4 formalization. They used OpenAI Codex to edit the English manuscript, search the literature, compare theorem statements, organize the Lean sources and run the verification checks.
 
 \clearpage
 \appendix
@@ -2452,7 +2465,7 @@ Thm.~\ref{thm:sub} & \href{https://github.com/intern233/spherical-riesz-separati
 Lem.~\ref{lem:positive} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/C27AuxLiou.lean\#L3956}{\texttt{Aux.Liou.lemma3\_weighted\_positive}} & The weight in \eqref{eq:weighted}, with $H>0$ and $\tau>1$.\\[3pt]
 Cor.~\ref{cor:obst} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/C27AuxLiou.lean\#L4038}{\texttt{Aux.Liou.corollary4\_contact\_rigidity}} & The continuous representative vanishes everywhere and the measure is Lebesgue measure.\\[3pt]
 Thm.~\ref{thm:scritical} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27local_epsilon}{\texttt{local\_epsilon}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27local_area}{\texttt{local\_area}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_two}{\texttt{log\_two}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27critical_discrepancy}{\texttt{critical\_discrepancy}} & The critical cap bound includes all centers. Exact comparison is required for $s>d$.\\[3pt]
-Thm.~\ref{thm:highq} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_deleted}{\texttt{high\_deleted}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_log_deleted}{\texttt{high\_log\_deleted}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_transport}{\texttt{high\_transport}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_discrepancy}{\texttt{high\_discrepancy}} & Nearest-site deletion, a coupling with bounded displacement and cap discrepancy.\\[3pt]
+Thm.~\ref{thm:highq} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_deleted}{\texttt{high\_deleted}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_log_deleted}{\texttt{high\_log\_deleted}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_transport}{\texttt{high\_transport}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_discrepancy}{\texttt{high\_discrepancy}} & Nearest-site deletion, the displacement bound $C\mathcal E_\alpha(R)$ and cap discrepancy.\\[3pt]
 Thm.~\ref{thm:hqqmc} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27universal_lower}{\texttt{universal\_lower}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_quadrature}{\texttt{positive\_quadrature}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_below}{\texttt{log\_below}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_above}{\texttt{log\_above}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenlog_stationary_two}{\texttt{Lift.Green.log\_stationary\_two}} & The stationary logarithmic case in dimension two has its own estimate.\\[3pt]
 Thm.~\ref{thm:lowq} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetssphere_derivatives}{\texttt{Jets.sphere\_derivatives}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_transport}{\texttt{low\_transport}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetsestimate}{\texttt{Jets.estimate}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetsestimate_exact}{\texttt{Jets.estimate\_exact}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetsestimate_stationary}{\texttt{Jets.estimate\_stationary}} & The deleted set stays fixed under differentiation. Exact and stationary tests are separate.\\[3pt]
 Thm.~\ref{thm:lowend} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_node_exp_all}{\texttt{positive\_node\_exp\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_square_all}{\texttt{positive\_square\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenstationary_low_all}{\texttt{Lift.Green.stationary\_low\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenexact_quadrature}{\texttt{Lift.Green.exact\_quadrature}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenexact_low_all}{\texttt{Lift.Green.exact\_low\_all}} & Exponential moments, mean square estimates and the endpoint quadrature rate.\\[3pt]
@@ -2471,19 +2484,22 @@ Thm.~\ref{thm:crosscrit} & \href{https://github.com/intern233/spherical-riesz-se
 \subsection*{Proofs and representations}
 For $s<d-2$ the argument in Sections~\ref{sec:blow} and~\ref{sec:liou} passes to a Euclidean limit. The core Lean proof instead estimates the oscillation directly on the sphere. The weighted inequality and the contact rigidity statement are proved independently in \path{C27AuxLiou.lean}. Likewise, \path{C27AuxPeriodBase.lean} and \path{C27AuxPeriod.lean} establish the random cube estimates of Lemmas~\ref{lem:percross} and~\ref{lem:perspec} separately from the periodic approximation in the core proof. The two developments describe periodic sets by a lattice basis and cell representatives, using different data structures.
 
-For quadrature the formal statements use the squared norm of each orthogonal projection onto a space of spherical harmonics. Parseval's identity in that space gives the sum over a basis used in Section~\ref{sec:highq}. Smooth tests are expressed by ambient functions with tangential derivatives on the sphere. The correspondence concerns the numbered results. It does not assert a separate formal proof of every change of representation or every intermediate observation in the text.
+For quadrature the formal statements use the squared norm of each orthogonal projection onto a space of spherical harmonics. Parseval's identity in that space gives the sum over a basis used in Section~\ref{sec:highq}. Smooth tests are expressed by ambient functions with tangential derivatives on the sphere. The table records the correspondence at the level of numbered statements.
 
 \subsection*{Verification}
-The project uses Lean~4.33.1 and Mathlib with dependencies fixed by the Lake manifest. The command \texttt{python3 tools/verify.py} builds the project, checks the axiom reports and replays the project declarations in a fresh Lean environment initialized with Mathlib. The transitive dependencies of the proofs use only \path{propext}, \path{Classical.choice} and \path{Quot.sound}. No result from the cited papers is assumed as an additional axiom.
+The project uses Lean~4.33.1 and Mathlib with dependencies fixed by the Lake manifest. The command \texttt{python3 tools/verify.py} builds the project, checks the axiom reports and replays the project declarations in a fresh Lean environment initialized with Mathlib. The transitive dependencies of the proofs use only \path{propext}, \path{Classical.choice} and \path{Quot.sound}.
 
 \clearpage
 \raggedright
 \begin{thebibliography}{Goe26b}
+\enlargethispage{1\baselineskip}
 \bibitem[BDS]{BDS} J. S. Brauchart, P. D. Dragnev and E. B. Saff,
 \emph{Riesz external field problems on the hypersphere and optimal point separation}. \arx{1310.2765}.
 
 \bibitem[BGHM]{BGHM} C. Beltrán, C. Giannitsi, D. P. Hardin and R. W. Matzke,
 \emph{Asymptotics for Riesz and logarithmic energy on compact submanifolds}. \arx{2612.00172}.
+
+\bibitem[Bi26]{Bi} S. Bi, \emph{The square-root remainder in spherical logarithmic energy}. \href{https://hexagonmath.org/2612.09942v1}{Hexagon 2612.09942v1}, 2026.
 
 \bibitem[BKMS]{BKMS} D. Bilyk, L. Kryvonos, R. W. Matzke and E. Saff,
 \emph{Energy, polarization, and separation of greedy sequences for Riesz and Green kernels}. \arx{2604.14326}.
@@ -2498,7 +2514,11 @@ Contemp. Math. 578 (2012), 31--61. \arx{1202.4037}, Conjectures 3--5.
 \bibitem[DM05]{DM} S. B. Damelin and V. Maymeskul,
 \emph{On point energies, separation radius and mesh norm for $s$-extremal configurations on compact sets in $\R^n$}.
 \href{https://www.sciencedirect.com/science/article/pii/S0885064X05000294}{J. Complexity 21 (2005), 845--863}.
-\href{https://www.stevendamelin.com/uploads/1/2/5/0/125031832/dm.pdf\#page=7}{Author manuscript, Theorem 3.9}.
+\href{https://www.stevendamelin.com/uploads/1/2/5/0/125031832/dm.pdf\#page=7}{Preprint}.
+
+\bibitem[DS07]{DS} P. D. Dragnev and E. B. Saff,
+\emph{Riesz spherical potentials with external fields and minimal energy points separation}.
+\href{https://doi.org/10.1007/s11118-006-9032-2}{Potential Anal. 26 (2007), 139--162}.
 
 \bibitem[Eri26a]{ErikssonCritical} L. Eriksson, \emph{Riesz energy and polarization at the dimension}.
 AIRR working paper \href{https://airr.science/papers/ARR-2026-0NH6SJB09595HA99/}{ARR-2026-0NH6SJB09595HA99}, v1, 17 December 2026.
@@ -2508,6 +2528,10 @@ AIRR working paper \href{https://airr.science/papers/ARR-2026-6S2H145PVK8QN98Y/}
 
 \bibitem[Eta26]{Etayo} U. Etayo, \emph{Elliptic Fekete points: separation, Riesz energies, and polynomial conditioning}.
 \arx{2610.41660}.
+
+\bibitem[Gal26]{Galant} D. Galant, J. G\'omez-Serrano, A. Kaneko, L. Kryvonos, L. Liehr and M. A. Taylor,
+\href{https://github.com/lkryvono/RieszEnergy-2d-term/pull/2}{\emph{The next-order term of the Riesz energy on the sphere}}.
+\href{https://github.com/lkryvono/RieszEnergy-2d-term/blob/4fb647d11edabc796cdc163019f7753ef7531c72/Paper.pdf}{Power-law manuscript} and \href{https://github.com/lkryvono/RieszEnergy-2d-term/blob/60dcb4a773442a81401b824a044716021fa6bf4b/Showcase.lean\#L19-L35}{Lean proof}, 2026.
 
 \bibitem[Goe26a]{GoelCritical} D. Goel, \emph{Gruber's hexagonal conjecture holds on spheres and fails on disks}. \href{https://hexagonmath.org/2612.02883v2}{Hexagon 2612.02883v2}, 2026.
 
@@ -2524,11 +2548,13 @@ J. Comput. Appl. Math. 199 (2007), 172--180. \arx{math-ph/0503063}.
 
 \bibitem[LO]{LO} N. Lev and J. Ortega-Cerd\`a, \emph{Equidistribution estimates for Fekete points on complex manifolds}. \arx{1210.8059}.
 
+\bibitem[MM]{MM} J. Marzo and A. Mas, \emph{Discrepancy of minimal Riesz energy points}. \arx{1907.04814}.
+
+\bibitem[SW26]{SW} I. H. Sloan and R. S. Womersley, \emph{QMC designs -- cubature on the sphere without polynomial exactness}. \href{https://doi.org/10.1007/s00365-026-09760-9}{Constr. Approx. (2026)}.
+
 \bibitem[Ste26]{Steinerberger} S. Steinerberger, \emph{A set of points on the sphere with small Riesz energy}. \arx{2607.08049}.
 
-\bibitem[CR]{high} \emph{Curvature remainders for spherical energy in dimensions eight and twenty-four}. Companion manuscript.
-
-\bibitem[SC]{two} \emph{Spherical crystallization and the Rakhmanov--Saff--Zhou conjecture}. Companion manuscript.
+\bibitem[Sto75]{Stolarsky} K. B. Stolarsky, \emph{Spherical distributions of $N$ points with maximal distance sums are well spaced}. \href{https://doi.org/10.1090/S0002-9939-1975-0365363-X}{Proc. Amer. Math. Soc. 48 (1975), 203--206}.
 \end{thebibliography}
 
 % Keep the author contact blocks together on the final page.

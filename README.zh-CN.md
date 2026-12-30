@@ -22,7 +22,9 @@ $$
 
 **全局最优能量。** [齐性子流形上的定理 1.4](https://arxiv.org/pdf/2612.00172#page=3) 给出了 $-2<s<d$ 时能量修正项的阶。在维数为 2、8、24 时，[球面](https://github.com/KitaKen1/riesz-energy-spheres)和[外在齐性子流形](https://hexagonmath.org/2612.02884v3)上已有显式晶格公式。当 $s=d=2$ 时已有[构造性上界](https://arxiv.org/abs/2607.08049)。[临界与超奇异能量的定理 1.4](https://hexagonmath.org/2612.02883v2) 在上述三个维数给出了临界情形的次项系数及 $s>d$ 时的主项。
 
-两篇 AIRR 工作论文分别讨论了[固定负指数的次项](https://airr.science/papers/ARR-2026-6S2H145PVK8QN98Y/)和[指数趋于维数时的一阶过渡](https://airr.science/papers/ARR-2026-0NH6SJB09595HA99/)。本文定理 16 的估计对 $(-2,d)$ 内的任意紧区间一致成立，允许区间跨过零。定理 18 在临界指数附近保留了常数项。[Brauchart–Hardin–Saff 猜想 5](https://arxiv.org/pdf/1202.4037#page=14) 中的有界余项仍超出本文结论的范围。
+对每个固定的 $-2<s<d$，幂核和对数核的次项渐近式已有 [Lean 证明](https://github.com/lkryvono/RieszEnergy-2d-term/blob/60dcb4a773442a81401b824a044716021fa6bf4b/Showcase.lean#L19-L35)。对 $S^2$ 上的对数能量，[定理 1.1](https://hexagonmath.org/pdf/2612.09942v1#page=1) 给出了线性项之后的 $O(\sqrt{N})$ 余项。
+
+两篇 AIRR 工作论文分别讨论了[固定负指数的次项](https://airr.science/papers/ARR-2026-6S2H145PVK8QN98Y/)和[指数趋于维数时的一阶过渡](https://airr.science/papers/ARR-2026-0NH6SJB09595HA99/)。本文定理 16 给出幂次改进的余项，估计对 $(-2,d)$ 内的任意紧区间一致成立，允许区间跨过零。定理 18 在临界指数附近保留了常数项。[Brauchart–Hardin–Saff 猜想 5](https://arxiv.org/pdf/1202.4037#page=14) 中的有界余项仍超出本文结论的范围。
 
 完整出处见[论文参考文献](paper/spherical-riesz-separation-and-covering.pdf#page=59)。Lean 证明没有将这些文献中的结果作为额外公理。
 
