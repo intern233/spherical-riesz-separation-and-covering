@@ -16,6 +16,16 @@ $$
 
 正指数时最小化距离的负幂和，零指数时最小化对数能量，负指数时最大化距离的 $-s$ 次幂和。全局极值构型满足单点比较条件。特别地，$s=-1$ 对应距离和最大化。
 
+## 背景与相关工作
+
+**分离与覆盖。** 当 $d-2\le s<d$ 且 $s>0$ 时，对其余 $N-1$ 个固定点应用[势函数极小点估计的定理 5.2](https://arxiv.org/pdf/2604.14326#page=14)，即可得到本文定理 1 在这一区间内、$N\ge4$ 时的分离下界。对于 $S^2$ 上的对数能量，[定理 2.1、2.2](https://arxiv.org/pdf/2610.41660#page=7) 回顾了椭圆 Fekete 点的计数和覆盖估计，[定理 2.4](https://arxiv.org/pdf/2610.41660#page=7) 和[推论 2.5](https://arxiv.org/pdf/2610.41660#page=8) 给出分离下界。本文定理 1 在精确单点比较条件下，对所有 $s>-2$ 同时给出分离与覆盖估计。
+
+**全局最优能量。** [齐性子流形上的定理 1.4](https://arxiv.org/pdf/2612.00172#page=3) 给出了 $-2<s<d$ 时能量修正项的阶。在维数为 2、8、24 时，[球面](https://github.com/KitaKen1/riesz-energy-spheres)和[外在齐性子流形](https://hexagonmath.org/2612.02884v3)上已有显式晶格公式。当 $s=d=2$ 时已有[构造性上界](https://arxiv.org/abs/2607.08049)。[临界与超奇异能量的定理 1.4](https://hexagonmath.org/2612.02883v2) 在上述三个维数给出了临界情形的次项系数及 $s>d$ 时的主项。
+
+两篇 AIRR 工作论文分别讨论了[固定负指数的次项](https://airr.science/papers/ARR-2026-6S2H145PVK8QN98Y/)和[指数趋于维数时的一阶过渡](https://airr.science/papers/ARR-2026-0NH6SJB09595HA99/)。本文定理 16 的估计对 $(-2,d)$ 内的任意紧区间一致成立，允许区间跨过零。定理 18 在临界指数附近保留了常数项。[Brauchart–Hardin–Saff 猜想 5](https://arxiv.org/pdf/1202.4037#page=14) 中的有界余项仍超出本文结论的范围。
+
+完整出处见[论文参考文献](paper/spherical-riesz-separation-and-covering.pdf#page=59)。Lean 证明没有将这些文献中的结果作为额外公理。
+
 ## 阅读路径
 
 [`RieszCheck.sharp`](Riesz.lean#L22) 展开了单点比较条件和四条不等式。非负指数下，移动到其他点所在位置的代价为正无穷。负指数下，初始位置和试探位置都允许重合。[`RieszCheck.exists_comparable`](Riesz.lean#L46) 证明满足条件的构型存在。[主定理](docs/core.md#c27all_area) 分别给出放大球面、单位球面和全局极值情形的结论。
@@ -28,7 +38,7 @@ $$
 | [Riesz.lean](Riesz.lean) | 库入口与显式单位球面命题 |
 | [Main.lean](Main.lean) | 1,085 个不同声明的公理查询 |
 
-四项辅助结果分别有独立证明。低指数部分的核心 Lean 证明直接在球面上估计振荡，论文则经过欧氏空间的接触问题。[附录 A](paper/spherical-riesz-separation-and-covering.pdf#page=56) 和[定理索引](docs/statements.md) 说明各项结果的对应关系、表述差异和覆盖范围。
+四项辅助结果分别有独立证明。低指数部分的核心 Lean 证明直接在球面上估计振荡，论文则经过欧氏空间的接触问题。[附录 A](paper/spherical-riesz-separation-and-covering.pdf#page=57) 和[定理索引](docs/statements.md) 说明各项结果的对应关系、表述差异和覆盖范围。
 
 ## 构建与验证
 

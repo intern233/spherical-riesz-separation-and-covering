@@ -81,7 +81,11 @@ How close can two points of an energy-minimizing configuration on a sphere be, a
 for the separation distance and covering radius of $X=(x_1,\ldots,x_N)$. Packing disjoint caps of chordal radius $\delta(X)/2$ gives $\delta(X)\le C_d N^{-1/d}$. Covering the sphere with caps of radius $\rho(X)$ gives $\rho(X)\ge c_d N^{-1/d}$. We prove the reverse bounds under a single condition on each point. With all other points fixed, its present position must minimize the potential they generate.
 
 \subsection{The separation problem}
-Kuijlaars, Saff and Sun \cite[p.~2, (1.2)]{KSS} record the expected separation order for $s\ge0$ and prove it for $d-1\le s<d$. Brauchart, Dragnev and Saff \cite[p.~8, before Theorem~14]{BDS} single out two cases in dimension $d\ge3$, the logarithmic potential and the range $0<s<d-2$. For the latter, Damelin and Maymeskul \cite[Theorem~3.9]{DM} give a lower bound of order $N^{-1/(s+2)}$. Theorem~\ref{thm:all} covers both cases, the critical exponent $s=d$ and the entire negative range $-2<s<0$. In particular it applies to configurations maximizing the sum of distances, for which $s=-1$. It also recovers the bounds for $s>d$ and for logarithmic energy on $S^2$ discussed in \cite{HSS,Etayo}.
+For global minimizers, Kuijlaars, Saff and Sun \cite[p.~2, (1.2)]{KSS} record the expected separation order for $s\ge0$ and prove it for $d-1\le s<d$. Hardin, Saff and Whitehouse \cite{HSS} prove quasi-uniformity for $s>d$. For logarithmic energy on $S^2$, the counting and covering estimates of Lev and Ortega-Cerd\`a \cite[Theorem~1 and Lemma~5]{LO} appear in spherical form in \cite[Theorems~2.1 and~2.2]{Etayo}. Etayo proves separation for local minima and sharpens the bound for global minima \cite[Theorem~2.4 and Corollary~2.5]{Etayo}.
+
+One separation result applies directly to the single-point condition. For $0<s<d$ with $s\ge d-2$, Bilyk, Kryvonos, Matzke and Saff \cite[Theorem~5.2]{BKMS} show that a minimizer of the potential of any $n>2$ sites lies at distance at least $c_{d,s}n^{-1/d}$ from every site. Taking the other $N-1$ points as the sites gives the separation bound in Theorem~\ref{thm:all} for $N\ge4$ in this range. Their Remark~3 notes the analogue for $d=2$, $s=0$.
+
+Brauchart, Dragnev and Saff \cite[p.~8, before Theorem~14]{BDS} single out the logarithmic case and $0<s<d-2$ in dimension $d\ge3$. In the latter range Damelin and Maymeskul \cite[Theorem~3.9]{DM} give a separation bound of order $N^{-1/(s+2)}$. Theorem~\ref{thm:all} treats separation and covering together for every $s>-2$, including $s=d$ and the maximum sum of distances problem $s=-1$.
 
 \subsection{Normalization and main results}
 Fix integers $d\ge2$ and $N\ge2$. Write $\Omega_j=|S^j|$ and put
@@ -1692,7 +1696,11 @@ Take $d\ge2$, $s>0$. Use ordered pairs and drop the normalizing $1/s$ used earli
        \mathcal E_s(X)=\sum_{i\ne j}r(x_i,x_j)^{-s},\qquad
                       M_s(R)=\min_{\#X=N}\mathcal E_s(X),
 \]
-on the dilated sphere of area $N=\Omega_d R^d$. Division by $N$ gives energy per site. Multiply by $R^s$ for the unit sphere. Retain $g_t,\beta=d-s,c_s,b_s$ from Section~\ref{sec:period}. We assume neither a specific optimal lattice nor microscopic periodicity of minimizers. For second terms in the integrable case and the homogeneous manifold setting see \cite{BGHM,Goel}. Here we use Theorem~\ref{thm:period} to derive a power-saving remainder.
+on the dilated sphere of area $N=\Omega_d R^d$. Division by $N$ gives energy per site. Multiply by $R^s$ for the unit sphere. Retain $g_t,\beta=d-s,c_s,b_s$ from Section~\ref{sec:period}. We use Theorem~\ref{thm:period} to obtain a power-saving remainder without assuming a particular optimal lattice or periodicity of minimizers.
+
+For compact homogeneous submanifolds, Beltrán, Giannitsi, Hardin and Matzke \cite[Theorem~1.4]{BGHM} bound the magnitude of the correction to the continuous energy above and below by multiples of $N^{1+s/d}$ for $-2<s<d$, $s\ne0$. For logarithmic energy the correction is $-N\log N/d+O(N)$. In dimensions $2,8,24$, Kitamura \cite{Kitamura} identifies the next coefficients on spheres in this integrable range, including the logarithmic case, in terms of the triangular, $E_8$ and Leech lattices, respectively. Goel \cite[Theorems~1.1 and~1.2, Remark~1.4(a)]{Goel} gives one-sided lattice bounds and extends the sharp formulas to compact extrinsically homogeneous submanifolds in those dimensions.
+
+For $s=d=2$, Steinerberger \cite{Steinerberger} constructs configurations attaining the predicted upper bound through order $N^2$. In dimensions $2,8,24$, Goel \cite[Theorem~1.4]{GoelCritical} determines the critical $N^2$ coefficient and the leading term for $s>d$ on compact extrinsically homogeneous submanifolds. Theorem~\ref{thm:sphereper} expresses the spherical coefficients in every dimension $d\ge2$ through the same periodic infimum.
 
 Define the continuous Gaussian integral independent of $x$ and its finite part by
 \[
@@ -2048,7 +2056,7 @@ For $0<t<1$ distances under $F$ are at least the original ones times $b=1-C\delt
 for some $p>0$. Dilate the sites of $F_*Y'$ by $(\lambda')^{1/d}$. By \eqref{per:scale}, whose integral form holds for all real $s$, and $|\lambda'-1|\le T^{-\beta_0/4}$, the resulting density-one configuration retains this bound after decreasing $p$ if needed. Since $m_s(T)\le b_s$ this proves Theorem~\ref{thm:signedperiod}.\hfill$\square$
 
 \section{Uniform energy asymptotics on the integrable interval}\label{sec:negper}
-Fix $d\ge2$ and a compact interval $K\subset(-2,d)$. All powers and bounds in this section are uniform for $s\in K$, which may cross zero. To keep constant terms continuous use
+For fixed $s$ with $-2<s<0$, Eriksson \cite[Theorem~1]{ErikssonNegative} gives a two-term expansion with a power-saving remainder for the maximum sum of $(-s)$th powers of distances on $S^d$. The second coefficient there is a periodic variational constant. In Theorem~\ref{thm:negper} we fix $d\ge2$ and a compact interval $K\subset(-2,d)$. All powers and bounds in this section are uniform for $s\in K$, which may cross zero. To keep constant terms continuous use
 \[
  \Psi_s(r)=\frac{r^{-s}-1}{s},\qquad \Psi_0(r)=-\log r,\qquad
            a_s=\frac{\pi^{s/2}}{\Gamma(1+s/2)},\qquad \beta=d-s .
@@ -2367,7 +2375,7 @@ where $V_s$ denotes the continuous energy of uniform probability on the unit sph
 The right side is precisely the critical $N^2$ coefficient of Theorem~\ref{thm:sphereper}. This proves the coefficient limit in \cite[Conjecture 5]{BHS}. That conjecture additionally asserts an $O(1)$ remainder, which is not established here. The companion manuscripts \cite{two,high} discuss sharper estimates in dimensions two, eight and twenty-four. The proof of \eqref{reg:BHS} is independent of those estimates.
 
 \subsection{An exponent varying with the point count}
-The relations between constants also carry across criticality in the finite-$N$ formula.
+For $s_N\to d$, Eriksson \cite[equation~(2) and Theorem~2]{ErikssonCritical} obtains the leading transition on a class of rectifiable sets including the unit sphere. On the unit sphere the critical leading term is multiplied by $F(t)=(e^t-1)/t$ with $t=(s_N-d)\log N/d$ and $F(0)=1$. In the window $s=d-z/\log R$ with $z$ bounded we have $t=-z+o(1)$. Rescaling to $S_R^d$ contributes $R^{d-s}=e^z$ relative to the critical case, so the multiplier becomes $e^z F(-z)=F(z)$ in the limit. Theorem~\ref{thm:crosscrit} keeps the constant term on the dilated sphere and gives a uniform power-saving remainder in \eqref{reg:window}.
 
 \begin{thm}\label{thm:crosscrit}
 Fix $d\ge2$. There exist $\epsilon,p>0$ such that uniformly for $|s-d|\le\epsilon$ and $\beta=d-s$ we have the ordered-pair formula
@@ -2416,6 +2424,7 @@ This work was partially supported by the Fundamental and Interdisciplinary Disci
 
 The authors acknowledge the use of AI tools for exploratory discussions, language refinement, and assistance with the Lean~4 formalization during the preparation of this work.
 
+\clearpage
 \appendix
 \section{The formal development}\label{app:lean}
 
@@ -2469,12 +2478,15 @@ The project uses Lean~4.33.1 and Mathlib with dependencies fixed by the Lake man
 
 \clearpage
 \raggedright
-\begin{thebibliography}{BGHM}
+\begin{thebibliography}{Goe26b}
 \bibitem[BDS]{BDS} J. S. Brauchart, P. D. Dragnev and E. B. Saff,
 \emph{Riesz external field problems on the hypersphere and optimal point separation}. \arx{1310.2765}.
 
 \bibitem[BGHM]{BGHM} C. Beltrán, C. Giannitsi, D. P. Hardin and R. W. Matzke,
 \emph{Asymptotics for Riesz and logarithmic energy on compact submanifolds}. \arx{2612.00172}.
+
+\bibitem[BKMS]{BKMS} D. Bilyk, L. Kryvonos, R. W. Matzke and E. Saff,
+\emph{Energy, polarization, and separation of greedy sequences for Riesz and Green kernels}. \arx{2604.14326}.
 
 \bibitem[BHS12]{BHS} J. S. Brauchart, D. P. Hardin and E. B. Saff,
 \emph{The next-order term for optimal Riesz and logarithmic energy asymptotics on the sphere}.
@@ -2485,20 +2497,34 @@ Contemp. Math. 578 (2012), 31--61. \arx{1202.4037}, Conjectures 3--5.
 
 \bibitem[DM05]{DM} S. B. Damelin and V. Maymeskul,
 \emph{On point energies, separation radius and mesh norm for $s$-extremal configurations on compact sets in $\R^n$}.
-\href{https://www.sciencedirect.com/science/article/pii/S0885064X05000294}{J. Complexity 21 (2005)}.
-\href{https://public.websites.umich.edu/~damelin/dm.pdf\#page=7}{Author manuscript, Theorem 3.9}.
+\href{https://www.sciencedirect.com/science/article/pii/S0885064X05000294}{J. Complexity 21 (2005), 845--863}.
+\href{https://www.stevendamelin.com/uploads/1/2/5/0/125031832/dm.pdf\#page=7}{Author manuscript, Theorem 3.9}.
+
+\bibitem[Eri26a]{ErikssonCritical} L. Eriksson, \emph{Riesz energy and polarization at the dimension}.
+AIRR working paper \href{https://airr.science/papers/ARR-2026-0NH6SJB09595HA99/}{ARR-2026-0NH6SJB09595HA99}, v1, 17 December 2026.
+
+\bibitem[Eri26b]{ErikssonNegative} L. Eriksson, \emph{The negative Riesz second term on spheres and spherical cap discrepancy}.
+AIRR working paper \href{https://airr.science/papers/ARR-2026-6S2H145PVK8QN98Y/}{ARR-2026-6S2H145PVK8QN98Y}, v1, 24 December 2026.
 
 \bibitem[Eta26]{Etayo} U. Etayo, \emph{Elliptic Fekete points: separation, Riesz energies, and polynomial conditioning}.
-\arx{2610.41660}, Theorems 2.1--2.2 and the discussion of Lev and Ortega-Cerd\`a.
+\arx{2610.41660}.
 
-\bibitem[Goe26]{Goel} D. Goel, \emph{Repelling points' energy correction solved beyond spheres in dimensions 2, 8 and 24}. \href{https://hexagonmath.org/2612.02884v3}{Hexagon 2612.02884v3}, 2026.
+\bibitem[Goe26a]{GoelCritical} D. Goel, \emph{Gruber's hexagonal conjecture holds on spheres and fails on disks}. \href{https://hexagonmath.org/2612.02883v2}{Hexagon 2612.02883v2}, 2026.
+
+\bibitem[Goe26b]{Goel} D. Goel, \emph{Repelling points' energy correction solved beyond spheres in dimensions 2, 8 and 24}. \href{https://hexagonmath.org/2612.02884v3}{Hexagon 2612.02884v3}, 2026.
 
 \bibitem[HSW]{HSS} D. P. Hardin, E. B. Saff and J. T. Whitehouse,
-\href{https://cdn.vanderbilt.edu/vu-my/wp-content/uploads/sites/549/2012/05/14100019/quasiuniform.pdf}{\emph{Quasi-uniformity of minimal weighted energy points on compact metric spaces}}.
+\emph{Quasi-uniformity of minimal weighted energy points on compact metric spaces}. \arx{1104.2911}.
+
+\bibitem[Kit26]{Kitamura} K. Kitamura, \emph{Next-order Riesz and logarithmic energy on spheres of dimensions 2, 8 and 24}. \href{https://github.com/KitaKen1/riesz-energy-spheres}{Manuscript and Lean sources}, 2026.
 
 \bibitem[KSS07]{KSS} A. B. J. Kuijlaars, E. B. Saff and X. Sun,
 \emph{On separation of minimal Riesz energy points on spheres in Euclidean spaces}.
 J. Comput. Appl. Math. 199 (2007), 172--180. \arx{math-ph/0503063}.
+
+\bibitem[LO]{LO} N. Lev and J. Ortega-Cerd\`a, \emph{Equidistribution estimates for Fekete points on complex manifolds}. \arx{1210.8059}.
+
+\bibitem[Ste26]{Steinerberger} S. Steinerberger, \emph{A set of points on the sphere with small Riesz energy}. \arx{2607.08049}.
 
 \bibitem[CR]{high} \emph{Curvature remainders for spherical energy in dimensions eight and twenty-four}. Companion manuscript.
 
