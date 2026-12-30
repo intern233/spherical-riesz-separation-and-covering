@@ -64,7 +64,7 @@
 % Load the AMS math fonts before microtype processes the title page.
 \begingroup\setbox0=\hbox{$\mathbb R \leqslant \mathbb Z$}\endgroup
 \begin{abstract}
-Let $d\ge2$, $N\ge2$ and $s>-2$. We prove that the separation distance and covering radius of an $N$-point configuration on the unit sphere $S^d$ are both of order $N^{-1/d}$ whenever moving a single point cannot improve the energy. For $s>0$ we minimize the sum of inverse $s$th powers of chord lengths, for $s=0$ we minimize logarithmic energy, and for $s<0$ we maximize the sum of $(-s)$th powers of chord lengths. The constants depend only on $d$ and $s$. We obtain transport and quadrature bounds and study their dependence on a fixed tolerance on the sphere of area $N$. For global optima we express the energy coefficients by a periodic variational problem and derive an expansion uniform across the critical exponent $s=d$.
+Let $d\ge2$, $N\ge2$ and $s>-2$. Consider a finite-energy configuration of $N$ points on the unit sphere $S^d$. We prove that if no single-point move improves the energy, then the separation distance and the covering radius are both of order $N^{-1/d}$, with constants depending only on $d$ and $s$. For $s>0$ we minimize the sum of inverse $s$th powers of chord lengths, for $s=0$ we minimize logarithmic energy, and for $s<0$ we maximize the sum of $(-s)$th powers of chord lengths. We obtain transport and quadrature bounds and study their dependence on a fixed tolerance on the sphere of area $N$. For global optima we express the energy coefficients by a periodic variational problem and derive an expansion uniform across the critical exponent $s=d$.
 \end{abstract}
 
 \maketitle
@@ -112,7 +112,7 @@ for the full potential and the potential with one source deleted. Say that a con
                   P_i(x_i)\le P_i(x)+D
                    \qquad(x\in S_R^d,\ 1\le i\le N).
 \end{equation}
-We require the sites to be distinct for $s\ge0$. In this range the comparison is automatic when the trial position coincides with a retained point. For negative exponents we allow coincidences at the outset. Moving one site changes the ordered sum by twice the change in its deleted potential, so every global minimizer satisfies \eqref{eq:one} with $D=0$. Passing to the unit sphere changes the tolerance to $D R^s$. When $s=0$ the additive logarithmic constants cancel in the comparison.
+We require the sites to be distinct for $s\ge0$. In this range the comparison is automatic when the trial position coincides with a retained point. For $s<0$ we allow coincidences at the outset and count sites with multiplicity. Moving one site changes the ordered sum by twice the change in its deleted potential, so every global minimizer satisfies \eqref{eq:one} with $D=0$. Passing to the unit sphere changes the tolerance to $D R^s$. When $s=0$ the additive logarithmic constants cancel in the comparison.
 
 \begin{thm}\label{thm:all}
 For fixed $d\ge2$, $s>-2$, if \eqref{eq:one} holds with $D=0$ then
@@ -124,19 +124,19 @@ for $N\ge2$, where $c,C$ depend only on $d,s$. Thus on the unit sphere both quan
 \end{thm}
 
 \begin{thm}\label{thm:sub}
-Fix $-2<s<d-2$ and $D\ge0$. Suppose that \eqref{eq:one} holds on $S_R^d$ with $\Omega_dR^d=N$. Then the covering bound of Theorem~\ref{thm:all} holds. If $s\ge0$, the separation bound holds as well. For $s<0$ there is $D_*(d,s)>0$ such that separation holds for $D\le D_*$. Constants may depend on $D$. Further, writing
+Fix $-2<s<d-2$ and $D\ge0$. Suppose that \eqref{eq:one} holds on $S_R^d$ with $\Omega_dR^d=N$. Then the covering bound of Theorem~\ref{thm:all} holds. If $s\ge0$, the separation bound holds as well. For $s<0$ there is $D_*(d,s)>0$ such that separation holds for $D\le D_*$. Constants may depend on $D$. Set
 \[
  b=s+2,\quad \alpha=d-b,\quad
  U(x)=\sum_j r(x,x_j)^{-b},\qquad
  m_z=\int_{S_R^d}r(x,y)^{-z}\,\dd A(y)
- \quad(z<d),
+ \quad(z<d).
 \]
-we have for every fixed $D$
+We take $0^{-b}=+\infty$ in $U$. For each fixed $D$ we have
 \begin{equation}\label{eq:unit}
  \sup_y\int_{B_1(y)} |U-m_b|\,\dd A\le C,\qquad
  U(x)-m_b\ge-C .
 \end{equation}
-The second bound persists after deleting any bounded number of sources. After deleting all sources within a fixed positive distance of the center, $|U-m_b|$ there is uniformly bounded. Each fixed-radius ball contains uniformly boundedly many sites.
+The second bound persists after deleting any bounded number of sources. If we delete all sources in $B_a(x)$ for fixed $a>0$, the remaining potential at $x$ differs from $m_b$ by at most $C_a$. Each fixed-radius ball contains uniformly boundedly many sites.
 \end{thm}
 
 \subsection{Outline of the proof}
@@ -345,10 +345,10 @@ and also, after deleting any at most two sources,
                       U_{-J}-m_b\ge-C M .
 \end{equation}
 
-For any center $z$ work in the ball of radius two. With a cutoff $0\le\zeta(y)\le1$ equal to one within radius four and zero outside radius six split
+Fix a center $z$ and work in $B_{2,T}(z)$. Choose a smooth cutoff $0\le\zeta\le1$ equal to one on $B_{4,T}(z)$ and zero outside $B_{6,T}(z)$. Write $V_T=A_T+F_T$, where
 \[
  A_T(x)=\int\zeta(y)r_T(x,y)^{-b}\,\dd\mu_T(y),\qquad
-                          F_T(x)=V_T(x)-A_T(x) .
+ F_T(x)=\int_{y\ne x}(1-\zeta(y))r_T(x,y)^{-b}\,\dd\mu_T(y)-m_b/M .
 \]
 The $A_T$ are uniformly bounded in $L^1$ and for a fixed center converge strongly in $L^1$ to the corresponding local potential. Indeed truncation at distance $\eta$ costs $O(\eta^\alpha)$ in $L^1$ by integrating first in $x$. Use weak convergence of measures and uniform convergence of the truncated kernels for the rest. For an integer $h>\max(1,\alpha)$ the $h$th covariant derivative of $F_T$ is uniformly bounded. Each source contributes kernel derivative at most $C_h r_T^{-b-h}$, as seen by differentiating near and away from the diagonal on the unit sphere and rescaling. Sum over dyadic annuli by \eqref{eq:local} using $h>\alpha$.
 
@@ -902,7 +902,7 @@ For $D=0$, throughout $-2<s<d-2$,
                             |\nu(\psi)|\le C t^s .
 \end{equation}
 \end{enumerate}
-For the last conclusion with $D=0$ and the quadrature consequences below it also suffices to assume uniform separation and stationarity $\nabla P_i(x_i)=0$ at each site in addition to the hypotheses for fixed $D$.
+For fixed $D\ge0$, \eqref{lq:sharp} also holds under \eqref{eq:one} if $r(x_i,x_j)\ge\delta>0$ for $i\ne j$ on $S_R^d$ and $\nabla P_i(x_i)=0$ for every $i$. The separation bound $\delta$ is independent of $N$. The constants here and in Section~\ref{sec:lowend} may then depend on $\delta$.
 \end{thm}
 
 In particular after rescaling both measures to the unit sphere the transport distance is $O(N^{-1/d})$. For $D=0$ the equal-weight error for each fixed smooth integrand on the unit sphere is $O(N^{-1+s/d})$. We prove Sobolev norm bounds up to the endpoint below.
@@ -1053,7 +1053,7 @@ For the last bound use $\mathcal A_{h,R}1=O(R^{-h})$ to bound the total and subt
 The last term pairs to zero with $F$. Each term in the first two sums obeys \eqref{lq:osc} with amplitude factor $O(t^d t_j^{-d-h})$. Hence $|\int Ff|\le C\sum_j t^d t_j^{-h}\le Ct^s$. By \eqref{lq:inv} this gives \eqref{lq:sharp}, proving Theorem~\ref{thm:lowq}.\hfill$\square$
 
 \section{Site potentials and the Sobolev quadrature endpoint}\label{sec:lowend}
-Let $-2<s<d-2$ and assume \eqref{eq:one} for a fixed $D\ge0$. Assume also that either $D=0$ or the sites are uniformly separated and satisfy $\nabla P_i(x_i)=0$ for every $i$. Applying \eqref{lq:sharp} scale by scale risks a logarithmic loss at the endpoint. We use stationarity again to obtain the following.
+Let $-2<s<d-2$ and assume \eqref{eq:one} for a fixed $D\ge0$. Suppose either $D=0$ or the sites are separated by at least a fixed $\delta>0$ on $S_R^d$ and satisfy $\nabla P_i(x_i)=0$ for every $i$. Applying \eqref{lq:sharp} scale by scale risks a logarithmic loss at the endpoint. We use stationarity again to obtain the following.
 
 \begin{thm}\label{thm:lowend}
 There exist $c,C>0$ with
@@ -1188,7 +1188,7 @@ For $L\ge R$, set $z=e^{-1/L}$. By the spherical Poisson kernel expansion,
 \]
 For the last step use the unit-window count bound of Theorem~\ref{thm:sub} and spherical volume growth, summing over dyadic distances. Thus the contribution from $l>R$ to $e_\tau^2$ is at most $C_\tau N^{-1} R^{d-2\tau}=O_\tau(R^{-2\tau})$. In \eqref{lq:qlow} the weight needs an additional factor at most $R^{2\max(h-\tau,0)}$. This proves \eqref{lq:qmc} and Theorem~\ref{thm:lowend}.\hfill$\square$
 
-On $S^2$, for configurations maximizing the sum of distances ($s=-1$), Brauchart, Saff, Sloan and Womersley \cite[Theorem~16]{BSSW} obtain the optimal quadrature rate at $\tau=3/2$. Theorem~\ref{thm:lowend} gives $e_\tau(X)=O_\tau(N^{-\tau/2})$ for $1<\tau\le3$ under exact single-point comparison. Numerical experiments for global maximizers suggest a QMC strength of four \cite[\S8, Table~1]{BSSW}, \cite[\S1.1]{SW}.
+On $S^2$, for configurations maximizing the sum of distances ($s=-1$), Brauchart, Saff, Sloan and Womersley \cite[Theorem~16]{BSSW} obtain the optimal quadrature rate at $\tau=3/2$. Theorem~\ref{thm:lowend} gives $e_\tau(X)=O_\tau(N^{-\tau/2})$ for $1<\tau\le3$ under exact single-point comparison. Experiments with numerically optimized point sets suggest a QMC strength of four for the distance-sum problem \cite[\S8, Table~1]{BSSW}, \cite[\S1.1]{SW}.
 
 \section{Worst cases at fixed tolerance}\label{sec:sharpD}
 Let $D>0$ be a constant on the enlarged sphere and $\mathcal C_D$ the class satisfying \eqref{eq:one}. Each lower bound below concerns the supremum over $\mathcal C_D$. The configuration can depend on the quantity and scale being tested.
@@ -1533,7 +1533,7 @@ Both integrands are nonnegative. For each fixed periodic configuration, positive
  L(T)=\int_1^T t^\beta\frac{\dd t}t,\qquad
  J(T)=\int_1^T t^{-s}\frac{\dd t}t .
 \]
-Then for every $T\ge1$,
+Then for $1\le T<\infty$,
 \begin{equation}\label{per:short}
  \int_0^T t^\beta(G_t-\lambda t^{-d})\frac{\dd t}t
                       =E_T(Y)+\lambda^2 L(T)-\lambda J(T).
@@ -1715,7 +1715,7 @@ In dimensions $2,8,24$, Kitamura \cite{Kitamura} identifies the next coefficient
 
 For $s=d=2$, Steinerberger \cite{Steinerberger} constructs configurations attaining the predicted upper bound through order $N^2$. In dimensions $2,8,24$, Goel \cite[Theorem~1.4]{GoelCritical} determines the critical $N^2$ coefficient and the leading term for $s>d$ on compact extrinsically homogeneous submanifolds. Theorem~\ref{thm:sphereper} expresses the spherical coefficients in every dimension $d\ge2$ through the same periodic infimum.
 
-Define the continuous Gaussian integral independent of $x$ and its finite part by
+For ambient differences in $\R^{d+1}$ we retain the factor $t^{-d}$ in $g_t$. Define the continuous Gaussian integral, independent of $x$, and its finite part by
 \[
  I(t/R)=\int_{S_R^d}g_t(x-y)\dd A(y),\qquad
           C_d^0=\int_0^\infty\big(I(u)-{\bf1}_{u\le1}\big)\frac{\dd u}u .
@@ -1938,7 +1938,7 @@ There is also a density-one configuration with cubic period of side $P\asymp T^{
 With \eqref{per:total} alone the error from high frequencies entering low ones need not vanish at $s\le-1$. We use a larger period and a smooth window, round with small count error and finally use a small smooth flow to make the low-frequency background constant. This changes the whole configuration, requiring energy estimates up to the high-frequency end.
 
 \subsection{Smooth window and folding into a period cell}
-All constants are uniform on $I$. Set $\beta_0=\min_{s\in I}(d-s)>0$. A fixed cubic lattice gives $b_s\le C_I$. Take a density-one periodic $Y$ satisfying $E_T(Y)\le m_s(T)+T^{-1}$. The estimates \eqref{per:local} are uniform since they use only $1/2\le t\le1$. Let $a>0$ be sufficiently small as specified below. Take the center and orientation of a random cube as in Section~\ref{sec:period}, with side $B$ uniform on $[T^{1+a},2T^{1+a}]$. Call the cube $Q$. For a nonnegative radial smooth probability density $\eta$ supported in the unit ball put $\eta_T(x)=T^{-d}\eta(x/T)$ and form
+All constants are uniform on $I$. Set $\beta_0=\min_{s\in I}(d-s)>0$. Testing $\Z^d$ gives $b_s\le C_I$. Fix $a>0$ sufficiently small as specified below. It suffices to consider large $T$. For bounded $T$, use $\Z^d$ with cubic period $\lceil T^{1+a}\rceil$ and enlarge $C$. Take a density-one periodic $Y$ satisfying $E_T(Y)\le m_s(T)+T^{-1}$. The estimates \eqref{per:local} are uniform since they use only $1/2\le t\le1$. Take the center and orientation of a random cube as in Section~\ref{sec:period}, with side $B$ uniform on $[T^{1+a},2T^{1+a}]$. Call the cube $Q$. For a nonnegative radial smooth probability density $\eta$ supported in the unit ball put $\eta_T(x)=T^{-d}\eta(x/T)$ and form
 \[
                    w={\bf1}_Q*\eta_T .
 \]
@@ -2044,7 +2044,7 @@ The part of $E_T(Y')\le C$ on $[T/(2A),T/A]$ gives $\sum_{0<|\xi|\le A/T}|b'_\xi
      \| f(B\,\cdot)\|_{C^{k+d+3}}\le
                     C(BA/T)^{k+2d+3}(A/T)^{\beta/2}.
 \]
-Fix $k$ as above and then choose $0<a<\beta_0/(8(k+2d+4))$ so the right side is $O(T^{-\beta_0/4})$. Assume $T$ sufficiently large.
+Fix $k$ as above and then choose $0<a<\beta_0/(8(k+2d+4))$ so the right side is $O(T^{-\beta_0/4})$.
 
 On the original torus take
 \[
@@ -2315,7 +2315,7 @@ The second sum converges absolutely since $s+2>d$. For the first identity differ
  u^{\beta-1}(\Delta_x+\partial_t^2+(1-\beta)t^{-1}\partial_t) A(u)
                         =2\pi\partial_u(u^{\beta-2} A(u)).
 \]
-Both boundary terms vanish. For $m(t)=\min_x W(x,t)$ we have $(t^{1-\beta}m')'\le0$. Indeed change variables by $\dd z/\dd t=t^{\beta-1}$. The affine interpolant in $z$ of the minima on two positive-height sections solves the same cylinder equation, hence by the minimum principle lies below $W$ throughout. This is concavity of $m$ in $z$.
+Both boundary terms vanish. For $m(t)=\min_x W(x,t)$ we have $(t^{1-\beta}m')'\le0$ in the sense of distributions. Indeed change variables by $\dd z/\dd t=t^{\beta-1}$. The affine interpolant in $z$ of the minima on two positive-height sections solves the same cylinder equation, hence by the minimum principle lies below $W$ throughout. This is concavity of $m$ in $z$.
 
 As $t\to\infty$, for each fixed period $-t^{1-\beta}\partial_t W$ converges uniformly to the finite positive constant from the constant mode alone,
 \[
@@ -2351,13 +2351,13 @@ The uniform bound on $G_{n,u}$ for $u\in[h,2]$ justifies this limit. As $h\to0$ 
 Cauchy estimates give uniform bounds on first and second derivatives of the real analytic majorants on smaller neighborhoods. Comparing at two points in both orders gives the Lipschitz bound, and $b_{s+h}+b_{s-h}-2b_s\le Ch^2$. Subtracting an appropriate quadratic gives a continuous midpoint-concave function, hence a concave function. Its one-sided derivatives exist and by monotonicity differ at most at countably many points. This proves Theorem~\ref{thm:reg}.\hfill$\square$
 
 \subsection{The pole and two-sided coefficient limits}
-To distinguish the coefficient $C_{s,d}$ in \eqref{np:constant} for the normalized kernel, denote by $\mathcal C(s)$ the coefficient of Brauchart, Hardin and Saff \cite[Conjecture 3]{BHS} for the original power. By \eqref{sp:asym} and \eqref{np:unit},
+Write $\mathcal C(s)$ for the coefficient of the original power kernel in the normalization of Brauchart, Hardin and Saff \cite[Conjecture~3]{BHS}. We reserve $C_{s,d}$ in \eqref{np:constant} for the shifted kernel $\Psi_s$. By \eqref{sp:asym} and \eqref{np:unit},
 \begin{equation}\label{reg:C}
       \mathcal C(s)=c_s\left(b_s+\frac1{s-d}-\frac1s\right),
       \qquad c_s=\frac{s\pi^{s/2}}{\Gamma(1+s/2)}
                            \qquad (s\ne 0,d) .
 \end{equation}
-Specifically for $s<d$ the term after $V_s(S^d)N^2$ for the original power is $\mathcal C(s)NR^s$, while for $s>d$ the leading term is $\mathcal C(s)NR^s$. Since $N^2=o(NR^s)$ for $s>d$, the leading term alone suffices for the remainder scale in \cite[(25)]{BHS} and cannot by itself determine the $N^2$ term.
+For $-2<s<d$, $s\ne0$, the term following $V_s(S^d)N^2$ is $\mathcal C(s)NR^s$. For $s>d$, the leading term is $\mathcal C(s)NR^s$. For $d<s<d+2$, the leading term alone implies \cite[(25)]{BHS} because $N^2=o(NR^s)$. An $o(NR^s)$ error leaves the coefficient of $N^2$ undetermined.
 
 At zero, by Theorem~\ref{thm:reg},
 \[
@@ -2461,21 +2461,21 @@ Statement & Lean declarations & Relation to the paper\\
 \bottomrule
 \endfoot
 Thm.~\ref{thm:all} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27all_area}{\texttt{all\_area}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27all_unit}{\texttt{all\_unit}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27all_global_unit}{\texttt{all\_global\_unit}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27sharp_unit}{\texttt{sharp\_unit}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27optimal_exists}{\texttt{optimal\_exists}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27optimalstable}{\texttt{Optimal.stable}} & Both orders on the unit sphere. Global optimality implies exact comparison.\\[3pt]
-Thm.~\ref{thm:sub} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_approx_area}{\texttt{low\_approx\_area}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_unit_error}{\texttt{low\_unit\_error}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_delete_lower}{\texttt{low\_delete\_lower}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_fixed_radius}{\texttt{low\_fixed\_radius}} & Local potential and deletion estimates. For $s<0$, separation requires a small tolerance.\\[3pt]
+Thm.~\ref{thm:sub} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_approx_area}{\texttt{low\_approx\_area}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_unit_error}{\texttt{low\_unit\_error}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_delete_lower}{\texttt{low\_delete\_lower}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_fixed_radius}{\texttt{low\_fixed\_radius}} & Local potential and deletion estimates. For $s<0$, separation holds for $0\le D\le D_*(d,s)$.\\[3pt]
 Lem.~\ref{lem:positive} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/C27AuxLiou.lean\#L3956}{\texttt{Aux.Liou.lemma3\_weighted\_positive}} & The weight in \eqref{eq:weighted}, with $H>0$ and $\tau>1$.\\[3pt]
 Cor.~\ref{cor:obst} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/C27AuxLiou.lean\#L4038}{\texttt{Aux.Liou.corollary4\_contact\_rigidity}} & The continuous representative vanishes everywhere and the measure is Lebesgue measure.\\[3pt]
-Thm.~\ref{thm:scritical} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27local_epsilon}{\texttt{local\_epsilon}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27local_area}{\texttt{local\_area}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_two}{\texttt{log\_two}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27critical_discrepancy}{\texttt{critical\_discrepancy}} & The critical cap bound includes all centers. Exact comparison is required for $s>d$.\\[3pt]
+Thm.~\ref{thm:scritical} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27local_epsilon}{\texttt{local\_epsilon}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27local_area}{\texttt{local\_area}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_two}{\texttt{log\_two}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27critical_discrepancy}{\texttt{critical\_discrepancy}} & The critical cap bound includes all centers. For $s>d$, Theorem~\ref{thm:scritical} assumes $\epsilon=0$.\\[3pt]
 Thm.~\ref{thm:highq} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_deleted}{\texttt{high\_deleted}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_log_deleted}{\texttt{high\_log\_deleted}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_transport}{\texttt{high\_transport}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27high_discrepancy}{\texttt{high\_discrepancy}} & Nearest-site deletion, the displacement bound $C\mathcal E_\alpha(R)$ and cap discrepancy.\\[3pt]
 Thm.~\ref{thm:hqqmc} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27universal_lower}{\texttt{universal\_lower}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_quadrature}{\texttt{positive\_quadrature}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_below}{\texttt{log\_below}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_above}{\texttt{log\_above}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenlog_stationary_two}{\texttt{Lift.Green.log\_stationary\_two}} & The stationary logarithmic case in dimension two has its own estimate.\\[3pt]
 Thm.~\ref{thm:lowq} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetssphere_derivatives}{\texttt{Jets.sphere\_derivatives}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27low_transport}{\texttt{low\_transport}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetsestimate}{\texttt{Jets.estimate}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetsestimate_exact}{\texttt{Jets.estimate\_exact}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27jetsestimate_stationary}{\texttt{Jets.estimate\_stationary}} & The deleted set stays fixed under differentiation. Exact and stationary tests are separate.\\[3pt]
-Thm.~\ref{thm:lowend} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_node_exp_all}{\texttt{positive\_node\_exp\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_square_all}{\texttt{positive\_square\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenstationary_low_all}{\texttt{Lift.Green.stationary\_low\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenexact_quadrature}{\texttt{Lift.Green.exact\_quadrature}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenexact_low_all}{\texttt{Lift.Green.exact\_low\_all}} & Exponential moments, mean square estimates and the endpoint quadrature rate.\\[3pt]
+Thm.~\ref{thm:lowend} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_node_exp_all}{\texttt{positive\_node\_exp\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27positive_square_all}{\texttt{positive\_square\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenstationary_low_all}{\texttt{Lift.Green.stationary\_low\_all}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenstationary_quadrature}{\texttt{Lift.Green.stationary\_quadrature}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenexact_quadrature}{\texttt{Lift.Green.exact\_quadrature}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27liftgreenexact_low_all}{\texttt{Lift.Green.exact\_low\_all}} & Exponential moments, mean square estimates and the endpoint quadrature rate.\\[3pt]
 Thm.~\ref{thm:sharpD} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27critical_transport_floor}{\texttt{critical\_transport\_floor}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27thin_cap_floor}{\texttt{thin\_cap\_floor}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27short_critical_floor}{\texttt{short\_critical\_floor}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27log_floor}{\texttt{log\_floor}} & The sharp examples depend on the regime. At $s=0$ and $\tau\ge d$ the lower bound is proved for large $D$.\\[3pt]
 Thm.~\ref{thm:period} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27periodperiod_quantitative}{\texttt{Period.period\_quantitative}} & The truncation error and a cubic period of order $T$.\\[3pt]
 Lem.~\ref{lem:percross} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/C27AuxPeriod.lean\#L746}{\texttt{Aux.Period.lemma12\_percross}} & The average over random cubes for $0<t\le T$.\\[3pt]
 Lem.~\ref{lem:perspec} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/C27AuxPeriod.lean\#L807}{\texttt{Aux.Period.lemma13\_perspec}} & The two time ranges meet at $t=T$.\\[3pt]
 Thm.~\ref{thm:sphereper} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersubcritical}{\texttt{Transfer.subcritical}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfercritical}{\texttt{Transfer.critical}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersupercritical}{\texttt{Transfer.supercritical}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfercritical_unit}{\texttt{Transfer.critical\_unit}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transferconvergence}{\texttt{Transfer.convergence}} & Three exponent ranges, the two critical coefficients and rates for minimizers.\\[3pt]
 Thm.~\ref{thm:signedperiod} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27periodperiod_signed_uniform}{\texttt{Period.period\_signed\_uniform}} & A common exponent on each compact subinterval of $(-2,d)$.\\[3pt]
-Thm.~\ref{thm:negper} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersigned_sphere}{\texttt{Transfer.signed\_sphere}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersigned_unit}{\texttt{Transfer.signed\_unit}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersigned_minimum}{\texttt{Transfer.signed\_minimum}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfernegative_max}{\texttt{Transfer.negative\_max}} & Both radii, the limit at zero and the maximization convention for $s<0$.\\[3pt]
+Thm.~\ref{thm:negper} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersigned_sphere}{\texttt{Transfer.signed\_sphere}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersigned_unit}{\texttt{Transfer.signed\_unit}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfersigned_minimum}{\texttt{Transfer.signed\_minimum}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfernegative_max}{\texttt{Transfer.negative\_max}} & Expansions on $S_R^d$ and $S^d$, the logarithmic case and maximization for $s<0$.\\[3pt]
 Thm.~\ref{thm:reg} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27periodground_support}{\texttt{Period.ground\_support}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27periodground_semiconcave}{\texttt{Period.ground\_semiconcave}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27periodground_lipschitz}{\texttt{Period.ground\_lipschitz}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27periodground_sides}{\texttt{Period.ground\_sides}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27periodground_countable}{\texttt{Period.ground\_countable}} & Holomorphic upper supports, semiconcavity and one-sided derivatives.\\[3pt]
 Thm.~\ref{thm:crosscrit} & \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfercritical_window}{\texttt{Transfer.critical\_window}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfercritical_bridge}{\texttt{Transfer.critical\_bridge}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transferwindow_unit_sup}{\texttt{Transfer.window\_unit\_sup}}, \href{https://github.com/intern233/spherical-riesz-separation-and-covering/blob/main/docs/core.md\#c27transfercoefficient_limit}{\texttt{Transfer.coefficient\_limit}} & Uniform expansion through $s=d$ and the associated coefficient limit \eqref{reg:BHS}.\\[3pt]
 \end{longtable}

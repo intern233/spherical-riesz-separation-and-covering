@@ -621,6 +621,20 @@ theorem stationary_low_all (hd : 2≤d) (hω : 0<ω) (hs : -2<s) (hs' : s≤0)
       Stationary s X → BoundsAt s R ω a C X
 ```
 
+### C27.Lift.Green.stationary_quadrature
+
+`C27Core.lean` line 47673
+
+```lean
+theorem stationary_quadrature (hd : 2≤d) (hω : 0<ω) (hs : -2<s)
+    (hs₀ : s≤0) (hD : 0≤D) (hδ : 0<δ) (ht : (d:ℝ)<2*τ) :
+    ∃ c C : ℝ, 0<c ∧ 0<C ∧ ∀ {N : ℕ} {X : Fin N → V d} {R : ℝ},
+      2≤N → 0<R → (N:ℝ)=ω*R^d → (∀ i, ‖X i‖=1) → Stable s R D (dilate R X) →
+      Separated (dilate R X) δ → Stationary s (dilate R X) →
+      c*R^(-τ) ≤ spectralError τ X ∧ spectralError τ X ≤ C*R^(-min τ ((d:ℝ)-s)) ∧
+      QuadBound τ X (spectralError τ X)
+```
+
 ### C27.Lift.Green.exact_quadrature
 
 `C27Core.lean` line 47705
